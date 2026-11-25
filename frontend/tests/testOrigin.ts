@@ -1,6 +1,6 @@
 /** Isolate copied-project QA without touching the existing preview server. */
 const configuredOrigin = new URL(
-  process.env.VSF_TEST_BASE_URL ?? "http://127.0.0.1:6174",
+  process.env.VSF_TEST_BASE_URL ?? "http://127.0.0.1:6175",
 );
 if (
   configuredOrigin.protocol !== "http:" ||

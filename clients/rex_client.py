@@ -2,10 +2,37 @@ from __future__ import annotations
 
 import base64
 import io
+import math
 import re
+from collections.abc import Callable
+from numbers import Real
+from typing import Any
 
 from openai import OpenAI
 from PIL import Image
+
+
+def rex_decoding_settings(repetition_penalty: float = 1.05) -> dict[str, Any]:
+    """The exact bounded request settings used and recorded for native detection."""
+    if (
+        isinstance(repetition_penalty, bool)
+        or not isinstance(repetition_penalty, Real)
+        or not 1.0 <= repetition_penalty <= 2.0
+        or not math.isfinite(repetition_penalty)
+    ):
+        raise ValueError("repetition_penalty must be a finite number from 1 to 2")
+    return {
+        "temperature": 0.0,
+        "top_p": 0.05,
+        "max_tokens": 2048,
+        "stop": ["<|im_end|>"],
+        "extra_body": {
+            "top_k": 1,
+            "repetition_penalty": float(repetition_penalty),
+            "skip_special_tokens": False,
+            "spaces_between_special_tokens": False,
+        },
+    }
 
 
 def parse_detection_tokens(text: str | None) -> list[dict]:
@@ -48,9 +75,13 @@ class RexGateway:
         model: str = "rex-omni-awq",
         client=None,
         timeout: float = 300.0,
+        api_key: str = "EMPTY",
+        max_retries: int = 2,
+        response_observer: Callable[[str | None, str | None], None] | None = None,
     ):
         self.model = model
-        self.client = client or OpenAI(base_url=base_url, api_key="EMPTY", timeout=timeout)
+        self.client = client or OpenAI(base_url=base_url, api_key=api_key, timeout=timeout, max_retries=max_retries)
+        self.response_observer = response_observer
 
     def detect(
         self,
@@ -58,17 +89,17 @@ class RexGateway:
         phrases: list[str],
         *,
         query_prompt: str | None = None,
+        repetition_penalty: float = 1.05,
     ) -> list[dict]:
         if not phrases:
             raise ValueError("Rex phrases cannot be empty")
+        decoding = rex_decoding_settings(repetition_penalty)
         query = (query_prompt or f"Detect {', '.join(phrases)}").strip().rstrip(".")
-        prompt = (
-            f"{query}. "
-            "Return every visible instance for every requested phrase, including "
-            "small or partially occluded instances; do not omit a requested "
-            "category just because another category is also present. "
-            "Output only the bounding box coordinates in [x0, y0, x1, y1] format."
-        )
+        # Match Rex-Omni's detection task template. Additional generic recall
+        # prose changes the trained query format and can provoke repetitive
+        # coordinate generation in dense scenes. Instance coverage belongs to
+        # the explicit target list, tiling and evidence checks.
+        prompt = f"{query}. Output the bounding box coordinates in [x0, y0, x1, y1] format."
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[
@@ -81,21 +112,15 @@ class RexGateway:
                     ],
                 },
             ],
-            temperature=0.0,
-            top_p=0.05,
-            max_tokens=2048,
-            extra_body={
-                "top_k": 1,
-                "repetition_penalty": 1.05,
-                "skip_special_tokens": False,
-                "spaces_between_special_tokens": False,
-            },
+            **decoding,
         )
         raw = response.choices[0].message.content
+        if self.response_observer is not None:
+            self.response_observer(raw, response.choices[0].finish_reason)
         detections = parse_detection_tokens(raw)
         for detection in detections:
             detection["raw_output"] = raw
         return detections
 
 
-__all__ = ["RexGateway", "parse_detection_tokens"]
+__all__ = ["RexGateway", "parse_detection_tokens", "rex_decoding_settings"]

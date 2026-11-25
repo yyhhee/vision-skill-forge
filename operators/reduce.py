@@ -18,6 +18,9 @@ def reduce_count(inputs, params, services, node_id):
             for group in source.items
         ])
     grouped = {}
+    if "frames" in inputs:
+        grouped = {(frame.frame_index, frame.timestamp): set()
+                   for frame in inputs["frames"].items}
     for item in source.items:
         frame_index = getattr(item, "frame_index", None)
         timestamp = getattr(item, "timestamp", 0.0)

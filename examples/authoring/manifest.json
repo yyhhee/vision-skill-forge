@@ -1,0 +1,70 @@
+{
+  "format": "vision-skill-forge.saved-example-manifest.1",
+  "items": [
+    {
+      "id": "P01_fire_smoke",
+      "file": "documents/P01_fire_smoke.json",
+      "sha256": "30edc9d33b023b0a2799bdcf99cf59218437911094c3a88b1a904f97b212b08d"
+    },
+    {
+      "id": "P02_traffic_accident",
+      "file": "documents/P02_traffic_accident.json",
+      "sha256": "79027685851aa8bdcbe34bdcd001f3ee9f094662c98903eb0a99802749479746"
+    },
+    {
+      "id": "P03_special_vehicles",
+      "file": "documents/P03_special_vehicles.json",
+      "sha256": "0d215ad13376870772488eda54ee62a01754823627700f4449823562c1af558c"
+    },
+    {
+      "id": "P04_highway_congestion",
+      "file": "documents/P04_highway_congestion.json",
+      "sha256": "aba5046883ad29711d6a9e6c2e658b5712e8368674a0acaeb5a6cb333d90f216"
+    },
+    {
+      "id": "P05_highway_wrong_way",
+      "file": "documents/P05_highway_wrong_way.json",
+      "sha256": "770fcba33e8d6a18bac383815c0b4a60e2af8b807a83e562dc0e292188d2e2a1"
+    },
+    {
+      "id": "P06_highway_person_dwell",
+      "file": "documents/P06_highway_person_dwell.json",
+      "sha256": "754356af80941fb00ff2c0783e156776b3a3af32ee8e6f70783f83f0ba934193"
+    },
+    {
+      "id": "P07_illegal_parking",
+      "file": "documents/P07_illegal_parking.json",
+      "sha256": "322699bb2d89fc1f84e4ebe63bd5726c2fc35c7a4a95c3da15c94f9b173861e9"
+    },
+    {
+      "id": "P08_road_debris",
+      "file": "documents/P08_road_debris.json",
+      "sha256": "dfc8417beada47fa4ae8d6a3e32853b1754f9ed2a22d4e656ec079e2c158bf20"
+    },
+    {
+      "id": "P09_no_helmet",
+      "file": "documents/P09_no_helmet.json",
+      "sha256": "3ecf3f0a0d04b99e8bafddb2ac8bb98793da1a39d1098e1588ecf5b88e4bab60"
+    },
+    {
+      "id": "P10_no_safety_rope",
+      "file": "documents/P10_no_safety_rope.json",
+      "sha256": "65951626456c467324a2fdda2759f8ce6ff13a17d713ebf401cb8f15a3ed012c"
+    },
+    {
+      "id": "P11_service_area_garbage",
+      "file": "documents/P11_service_area_garbage.json",
+      "sha256": "83635ab8f616597fa60aafee9cb104b7c26176e24301e88f5ad107d8a011a5b6"
+    },
+    {
+      "id": "P12_person_fall",
+      "file": "documents/P12_person_fall.json",
+      "sha256": "16322bd9384a88dafa13fd0daeed9eb21e09ac087e84241d33b0f9829a8e6715"
+    },
+    {
+      "id": "P13_bridge_damage",
+      "file": "documents/P13_bridge_damage.json",
+      "sha256": "fe3df2bf7846fe9fc6f14456f467fbb1d25ea407cca2d03a4922f98df455956d"
+    }
+  ]
+}

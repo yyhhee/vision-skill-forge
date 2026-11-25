@@ -63,6 +63,8 @@ _CONTRACT_TYPES: tuple[tuple[str, BusinessValueType], ...] = (
 def _contract_types(contract: str) -> list[BusinessValueType]:
     if "Any" in contract:
         return ["any"]
+    if "CountableSet" in contract:
+        return ["entity_set", "track_set", "event_set", "pair_set", "scoped_set"]
     return list(dict.fromkeys(value for token, value in _CONTRACT_TYPES if token in contract))
 
 
@@ -89,6 +91,9 @@ class BusinessParameterDefinition(StrictModel):
     default: Any = None
     unit: str | None = None
     choices: list[Any] = Field(default_factory=list)
+    choice_labels: dict[str, str] = Field(default_factory=dict)
+    active_when: dict[str, list[Any]] = Field(default_factory=dict)
+    choices_by_parameter: dict[str, dict[str, list[Any]]] = Field(default_factory=dict)
     minimum: float | None = None
     maximum: float | None = None
     required: bool = False
@@ -172,6 +177,21 @@ class BusinessCapabilityRegistry:
         ]
 
 
+_CHOICE_LABELS = {
+    "color": dict(zip(COLOR_NAMES, ["黑色", "白色", "灰色", "红色", "橙色", "黄色", "绿色", "青色", "蓝色", "紫色", "粉色", "棕色"])),
+    "verification_logic": {"AND": "颜色占比和模型语义都满足", "OR": "颜色占比或模型语义满足", "FRACTION_ONLY": "只检查颜色占比", "SEMANTIC_ONLY": "只使用模型语义"},
+    "part": {"whole": "整个目标", "upper_clothing": "上衣区域", "lower_clothing": "裤装区域"},
+    "membership": {"center": "框中心在区域内", "overlap": "与区域有重叠", "overlap_ratio": "达到最低重叠比例"},
+    "inside": {True: "区域内", False: "区域外"},
+    "group_by": {"total": "整体合计", "category": "按类别分别统计", "region": "按标注区域分别统计"},
+    "relation": {"same": "与参考方向同向", "opposite": "与参考方向反向", "within_angle": "在指定角度偏差内", "left_of": "在左侧", "right_of": "在右侧", "above": "在上方", "below": "在下方", "near": "靠近", "overlap": "重叠", "contains": "包含", "inside": "位于内部"},
+    "wear_location": {"auto": "自动位置（需完整语义证据）", "head": "头部", "upper_body": "上半身", "lower_body": "下半身", "hands": "手部", "feet": "足部", "whole": "整个主体"},
+    "mode": {"include": "保留所选类别", "exclude": "排除所选类别"},
+    "method": {"visible_detection": "直接可见外观", "state_transition": "同一目标状态变化", "condition_composition": "已配置条件组合"},
+    "motion_state": {"speed": "速度比较", "stationary": "静止", "dwell": "停留（需区域和时间条件）"},
+}
+
+
 def _p(
     parameter_id: str,
     label: str,
@@ -187,6 +207,8 @@ def _p(
     level: str = "business",
     maps_to: list[str] | None = None,
     value_transform: str | None = None,
+    active_when: dict[str, list[Any]] | None = None,
+    choices_by_parameter: dict[str, dict[str, list[Any]]] | None = None,
 ) -> BusinessParameterDefinition:
     return BusinessParameterDefinition(
         parameter_id=parameter_id,
@@ -196,6 +218,9 @@ def _p(
         default=default,
         unit=unit,
         choices=choices or [],
+        active_when=active_when or {},
+        choices_by_parameter=choices_by_parameter or {},
+        choice_labels={str(value).lower() if isinstance(value, bool) else str(value): _CHOICE_LABELS.get(parameter_id, {}).get(value, str(value)) for value in choices or []},
         minimum=minimum,
         maximum=maximum,
         required=required,
@@ -275,6 +300,22 @@ def build_business_capability_registry(
             evidence_contract=["box"],
         ),
         BusinessCapabilityDefinition(
+            capability_id="target.merge",
+            display_name="合并目标集合",
+            category="目标与属性",
+            description="合并多个明确的实体来源，并按当前技能的实例去重设置保留目标；不把真假逻辑OR当作实体合并，不推断跨类别或不同轨迹属于同一主体。",
+            input_contract="(ObjectSet|TrackSet)[]",
+            output_contract="ObjectSet",
+            parameters=[
+                _p("sources", "输入目标集合", "source_select", "选择一个或多个已有目标或轨迹来源。不同属性或姿态的证据应先匹配回同一基础主体，再合并主体结果；轨迹将展开为逐帧目标。", default=[], required=True, maps_to=["objects.merge@1.0.objects"]),
+            ],
+            validation_rules=["至少选择一个目标或轨迹来源；条件真假、状态、数值和事件不能作为目标集合。", "按技能已保存的去重指标、阈值与保留方式去重；同帧不同类别不会强制合并。"],
+            compiler_recipe="merge_entity_sets",
+            atoms=["objects.from_tracks@1.0", "objects.merge@1.0", "objects.deduplicate@1.0"],
+            evidence_contract=["box", "source_entity_id"],
+            search_terms=["合并", "实体集合", "姿态", "目标并集", "去重"],
+        ),
+        BusinessCapabilityDefinition(
             capability_id="attribute.color",
             display_name="可见属性颜色",
             category="目标与属性",
@@ -306,7 +347,7 @@ def build_business_capability_registry(
                 # conservative 20% baseline as the deterministic semantic
                 # compiler; users can still lower it explicitly when a
                 # partial-colour task really needs that behaviour.
-                _p("minimum_fraction", "颜色至少占该部位", "percentage", "占比越高判定越严格；默认 10% 适合局部可见或被遮挡的目标。", default=10, unit="%", minimum=0, maximum=100, level="tuning", maps_to=["visual.color_fraction@1.0.min_fraction"], value_transform="percent_to_ratio"),
+                _p("minimum_fraction", "颜色至少占该部位", "percentage", "占比越高判定越严格；默认 10% 适合局部可见或被遮挡的目标。", default=10, unit="%", minimum=0, maximum=100, level="tuning", maps_to=["visual.color_fraction@1.0.min_fraction"], value_transform="percent_to_ratio", active_when={"verification_logic": ["AND", "OR", "FRACTION_ONLY"]}),
             ],
             compiler_recipe="visible_color",
             atoms=["visual.color_fraction@1.0", "filter.apply@1.0"],
@@ -332,9 +373,10 @@ def build_business_capability_registry(
                         "small", "medium", "large", "left", "center", "right",
                         "top", "middle", "bottom", "horizontal", "vertical",
                     ],
+                    choices_by_parameter={"dimension": {"size": ["small", "medium", "large"], "position": ["left", "center", "right", "top", "middle", "bottom"], "aspect_ratio": ["horizontal", "vertical"]}},
                 ),
-                comparison,
-                threshold,
+                comparison.model_copy(update={"active_when": {"dimension": ["aspect_ratio"]}}, deep=True),
+                threshold.model_copy(update={"active_when": {"dimension": ["aspect_ratio"]}}, deep=True),
             ],
             compiler_recipe="geometry_filter",
             atoms=["visual.geometry@1.0", "filter.apply@1.0"],
@@ -349,7 +391,7 @@ def build_business_capability_registry(
             output_contract="ObjectSet",
             parameters=[
                 _p("subject", "主体目标", "source_select", "选择需要同时满足属性的主体。", required=True),
-                _p("attributes", "属性证据", "multi_select", "选择必须属于同一主体的多项属性。", required=True),
+                _p("attributes", "属性证据", "source_select", "勾选必须属于同一主体的已有属性证据。", default=[], required=True),
                 _p("minimum_overlap", "属性与主体最低重叠", "percentage", "调高更严格，调低可容忍属性框偏移。", default=30, unit="%", level="tuning", value_transform="percent_to_ratio"),
             ],
             compiler_recipe="same_subject_attributes",
@@ -360,7 +402,7 @@ def build_business_capability_registry(
             capability_id="subject.missing_equipment",
             display_name="主体缺少关联物",
             category="目标与属性",
-            description="按同一主体判断其应关联的对象、部件或可见证据是否缺失；可穿戴物仅在对应身体部位出现时才算已佩戴。",
+            description="仅用于用户明确要求的关联证据复核。须提供完整正向语义证据或明确的关系位置；漏检不等于确认缺失。普通可见的否定、连接或状态描述，直接使用检测目标表达完整语义，不默认拆成几何补集。",
             input_contract="ObjectSet subject + ObjectSet associated_object",
             output_contract="ObjectSet",
             parameters=[
@@ -388,12 +430,12 @@ def build_business_capability_registry(
                 source,
                 scope,
                 _p("membership", "区域判断方式", "select", "选择框中心、任意重叠或最低重叠比例。", default="center", choices=["center", "overlap", "overlap_ratio"]),
-                _p("minimum_overlap", "目标进入区域的最低比例", "percentage", "调高要求目标更深入区域。", default=30, unit="%", level="tuning", maps_to=["spatial.inside@1.0.overlap_threshold"], value_transform="percent_to_ratio"),
+                _p("minimum_overlap", "目标进入区域的最低比例", "percentage", "仅最低重叠比例模式使用；按实际区域与目标框交集面积占目标框面积计算。框中心或任意重叠模式不使用此阈值。", default=30, unit="%", level="tuning", maps_to=["spatial.inside@1.0.overlap_threshold"], value_transform="percent_to_ratio", active_when={"membership": ["overlap_ratio"]}),
                 _p("inside", "判断区域内或区域外", "select", "选择区域内或区域外。", default=True, choices=[True, False]),
             ],
             resource_requirements=["region"],
             compiler_recipe="region_membership",
-            atoms=["region.manual_set@1.0", "spatial.inside@1.0", "set.partition@1.0"],
+            atoms=["region.manual_set@1.0", "spatial.inside@1.0", "set.partition@1.0", "objects.filter_by_regions@1.1"],
             evidence_contract=["box", "region"],
         ),
         BusinessCapabilityDefinition(
@@ -417,7 +459,7 @@ def build_business_capability_registry(
             capability_id="measure.count",
             display_name="目标数量",
             category="数量与测量",
-            description="统计全画面、指定区域、每类或每区域的目标数量。",
+            description="统计所选输入目标的数量；指定区域按框中心筛选。总数按区域并集计一次，每区域则独立统计，重叠区域可分别包含同一目标；空区域输出0。",
             input_contract="CountableSet",
             output_contract="ScalarSet",
             parameters=[
@@ -428,7 +470,7 @@ def build_business_capability_registry(
                 threshold,
             ],
             compiler_recipe="count_compare",
-            atoms=["measure.count@1.0", "measure.region_count@1.0", "reduce.count@1.0", "logic.compare@1.0"],
+            atoms=["measure.count@1.0", "measure.region_count@1.0", "measure.region_count@1.1", "reduce.count@1.0", "logic.compare@1.0"],
             evidence_contract=["measurement", "box", "region"],
             search_terms=["人数", "车辆数", "数量", "拥堵"],
         ),
@@ -496,7 +538,7 @@ def build_business_capability_registry(
             display_name="相对参考方向反向运动",
             category="轨迹与运动",
             description="按同一轨迹、场景区域和参考方向判断反向运动；逆行只是交通场景中的一种用法。",
-            input_contract="ObjectSet + RegionSet + VectorSet",
+            input_contract="ObjectSet/TrackSet + RegionSet + VectorSet",
             output_contract="ConditionSet<track>",
             parameters=[
                 source,
@@ -532,7 +574,7 @@ def build_business_capability_registry(
             display_name="目标当前状态",
             category="状态与事件",
             description="根据检测类别或属性证据判断同一目标当前处于何种状态。",
-            input_contract="EntitySet + evidence",
+            input_contract="EntitySet/TrackSet + evidence",
             output_contract="StateSet",
             parameters=[source, _p("positive_state", "目标状态", "text", "填写希望判断的可观察状态，例如开启、损坏、倒地或占用。", required=True), _p("evidence", "状态证据", "source_select", "选择检测类别或属性证据。", required=True)],
             compiler_recipe="state_detect",

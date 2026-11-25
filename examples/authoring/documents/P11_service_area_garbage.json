@@ -1,0 +1,405 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P11_service_area_garbage",
+  "version": "2026.10.29.1",
+  "document_sha256": "92066f7153ea7293f6dc14dd2e3d7cd40d0ab772ab45a0abe5cc3a8f7939ee5d",
+  "document": {
+    "media_requirement": "image",
+    "branches": [
+      {
+        "key": "branch_garbage_pile",
+        "name": "垃圾堆检测",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_garbage_pile",
+            "name": "垃圾堆",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "garbage_pile"
+              ],
+              "phrases": "pile of garbage",
+              "business_label": "垃圾堆"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "count_garbage_pile",
+            "name": "垃圾堆数量统计",
+            "operator": "ATOM",
+            "capability_id": "measure.count",
+            "parameters": {
+              "source": "condition:detect_garbage_pile",
+              "group_by": "total"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      },
+      {
+        "key": "branch_scattered_litter",
+        "name": "散落垃圾检测",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_scattered_litter",
+            "name": "散落垃圾",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "scattered_litter"
+              ],
+              "phrases": "scattered litter",
+              "business_label": "散落垃圾"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "count_scattered_litter",
+            "name": "散落垃圾数量统计",
+            "operator": "ATOM",
+            "capability_id": "measure.count",
+            "parameters": {
+              "source": "condition:detect_scattered_litter",
+              "group_by": "total"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      },
+      {
+        "key": "branch_garbage_container",
+        "name": "垃圾容器检测",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_garbage_container",
+            "name": "垃圾容器",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "garbage_container"
+              ],
+              "phrases": "garbage container",
+              "business_label": "垃圾容器"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "count_garbage_container",
+            "name": "垃圾容器数量统计",
+            "operator": "ATOM",
+            "capability_id": "measure.count",
+            "parameters": {
+              "source": "condition:detect_garbage_container",
+              "group_by": "total"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      },
+      {
+        "key": "branch_overflowing_garbage",
+        "name": "溢出垃圾检测",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_overflowing_garbage",
+            "name": "溢出垃圾",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "overflowing_garbage"
+              ],
+              "phrases": "overflowing garbage",
+              "business_label": "溢出垃圾"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "count_overflowing_garbage",
+            "name": "溢出垃圾数量统计",
+            "operator": "ATOM",
+            "capability_id": "measure.count",
+            "parameters": {
+              "source": "condition:detect_overflowing_garbage",
+              "group_by": "total"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      }
+    ],
+    "resources": [],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P11_service_area_garbage",
+        "display_name": "P11.png",
+        "media_fingerprint": "acd6ef883240fc23b47935366ae0b88441d35938e93194561c82b63145dfd758",
+        "collections": [],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "result_garbage_pile_entities",
+        "name": "垃圾堆标注",
+        "source_ref": "condition:detect_garbage_pile",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_garbage_pile_count",
+        "name": "垃圾堆数量",
+        "source_ref": "condition:count_garbage_pile",
+        "result_kind": "count",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_scattered_litter_entities",
+        "name": "散落垃圾标注",
+        "source_ref": "condition:detect_scattered_litter",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_scattered_litter_count",
+        "name": "散落垃圾数量",
+        "source_ref": "condition:count_scattered_litter",
+        "result_kind": "count",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_garbage_container_entities",
+        "name": "垃圾容器标注",
+        "source_ref": "condition:detect_garbage_container",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_garbage_container_count",
+        "name": "垃圾容器数量",
+        "source_ref": "condition:count_garbage_container",
+        "result_kind": "count",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_overflowing_garbage_entities",
+        "name": "溢出垃圾标注",
+        "source_ref": "condition:detect_overflowing_garbage",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_overflowing_garbage_count",
+        "name": "溢出垃圾数量",
+        "source_ref": "condition:count_overflowing_garbage",
+        "result_kind": "count",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 30.0,
+      "max_frames": 60,
+      "max_side": 1280,
+      "tile_enabled": false,
+      "tile_width": 640,
+      "tile_height": 640,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": true,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "服务区垃圾",
+    "description": "检测服务区画面中的垃圾堆、散落垃圾、垃圾容器及溢出垃圾，分别标注类别并输出数量。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_ffc2bb84f2e14737ba72ca7a2a0d3933",
+      "original_instruction": "检测服务区画面中的垃圾堆、散落垃圾、垃圾容器及溢出垃圾，分别标注类别并输出数量。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.8",
+      "registry_hash": "aa438cb6f572a40745d3b74bc615269dddc38a7ce71a4d35e59c3a0deefb59c2",
+      "response_hash": "e311579fd262edccc381d201e47986ea1605d360d20175ac63cfcc736cdf0678",
+      "generated_document_hash": "6f6fc39a42cdcf0f1420efa47d41ccb1c40b054e5695653817cad28dd2b89537",
+      "generated_at": "2026-10-28T10:32:56.836316+00:00"
+    },
+    "reference_example": {
+      "id": "P11_service_area_garbage",
+      "name": "服务区垃圾",
+      "source_sha256": "bec79aff0e1045e09536b666ae488ad8746f3e8751b9735657bacf10eb91fdc6",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P11_service_area_garbage"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P11_service_area_garbage",
+      "kind": "image",
+      "file": "media/P11_service_area_garbage.png",
+      "sha256": "acd6ef883240fc23b47935366ae0b88441d35938e93194561c82b63145dfd758",
+      "name": "P11.png",
+      "image_metadata": {
+        "sha256": "acd6ef883240fc23b47935366ae0b88441d35938e93194561c82b63145dfd758",
+        "pixel_image_sha256": "122a9e1de0ae626f44787456e9a685f4a37ba2392e7cbed87fab28304bf117c8",
+        "width": 1448,
+        "height": 1086
+      },
+      "video_metadata": null
+    }
+  ],
+  "known_limits": [
+    "Rex 对干净场地及正常包裹控制样本仍有垃圾误检。",
+    "垃圾容器存在本身不等于垃圾事件；数量值与结果行数应区分。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}

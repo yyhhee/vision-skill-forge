@@ -264,8 +264,14 @@ export function TimeFields({
           onChange={(e) => patch({ validity: e.target.value })}
         >
           <option value="current_frame">仅当前采样时刻有效</option>
-          <option value="hold">成立后再保持一段时间</option>
-          <option value="until_end">保持到当前媒体结束</option>
+          <option value="hold" disabled={doc.mediaMode === "image"}>
+            成立后再保持一段时间
+            {doc.mediaMode === "image" ? "（图片不可用）" : ""}
+          </option>
+          <option value="until_end" disabled={doc.mediaMode === "image"}>
+            保持到当前媒体结束
+            {doc.mediaMode === "image" ? "（图片不可用）" : ""}
+          </option>
         </select>
       </label>
       {f.validity === "hold" && (
@@ -291,6 +297,11 @@ export function TimeFields({
       )}
       <div className="evidence-rule">
         <strong>规则预览</strong>
+        {doc.mediaMode === "image" && (
+          <p>
+            当前是图片配置，只能判断当前画面；原有时间值保留供修正，不会自动清除。
+          </p>
+        )}
         <p>
           「{targetName}」
           {f.timeMode === "immediate"
@@ -311,7 +322,9 @@ export function TimeFields({
         </p>
       </div>
       <small>
-        当前为视频配置演示，海报不产生真实时间事件；保存不会给其它条件或分支复制计时。
+        {doc.mediaMode === "image"
+          ? "当前为图片任务，只判断当前画面；不能使用持续计时或跨时间有效期。"
+          : "当前为视频配置演示，海报不产生真实时间事件；保存不会给其它条件或分支复制计时。"}
       </small>
     </>
   );

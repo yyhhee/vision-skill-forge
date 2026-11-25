@@ -37,7 +37,7 @@ data/skill_documents/
 presets/
 
 # Superseded local development entry points and working notes.
-app.py
+/app.py
 run_v2_6124.py
 run_v2_6125.py
 run_v2_6126.py
@@ -54,3 +54,4 @@ tests/natural_language_preset_reproduction*.json
 
 output/
 graphify-out/
+data/authoring/

@@ -5,6 +5,7 @@ import {
   ImageIcon,
 } from "@phosphor-icons/react";
 import { formatTime, type DemoRun } from "../../data/runs";
+import { conditionLabel } from "../../data/document";
 import { Button } from "../ui";
 import { RunMedia } from "./RunMedia";
 
@@ -209,9 +210,10 @@ export function RunMonitor({
                       {b.name}：
                       {b.logic.members
                         .map(
-                          (id) =>
-                            run.snapshot.conditions.find((c) => c.id === id)
-                              ?.label ?? id,
+                          (id) => {
+                            const condition = run.snapshot.conditions.find((c) => c.id === id);
+                            return condition ? conditionLabel(condition) : "来源已不可用";
+                          },
                         )
                         .join("、")}
                     </li>

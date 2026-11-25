@@ -1,0 +1,248 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P07_illegal_parking",
+  "version": "2026.10.29.1",
+  "document_sha256": "4255bef6dc32360ff36163a382d4c9fe630dc5b91b829cc0ccc5f29c11fd8b02",
+  "document": {
+    "media_requirement": "video",
+    "branches": [
+      {
+        "key": "branch_no_parking_stay",
+        "name": "禁停区域内持续停留车辆",
+        "media_type": "video",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_vehicle",
+            "name": "车辆",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "vehicle"
+              ],
+              "business_label": "车辆"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "vehicle_in_no_parking_zone",
+            "name": "车辆位于禁停区域内",
+            "operator": "ATOM",
+            "capability_id": "spatial.membership",
+            "parameters": {
+              "source": "condition:detect_vehicle",
+              "scope": "resource:no_parking_zone",
+              "membership": "center",
+              "inside": true
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "track_vehicle_in_no_parking_zone",
+            "name": "禁停区域内车辆轨迹",
+            "operator": "ATOM",
+            "capability_id": "motion.track",
+            "parameters": {
+              "source": "condition:vehicle_in_no_parking_zone"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "continuous",
+          "duration_seconds": 10.0,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "track",
+          "identity_source_ref": "condition:track_vehicle_in_no_parking_zone"
+        },
+        "validity": null
+      }
+    ],
+    "resources": [
+      {
+        "key": "no_parking_zone",
+        "name": "禁停区域",
+        "resource_type": "region",
+        "semantic_role": "no_parking_area",
+        "media_types": [
+          "video"
+        ],
+        "minimum_items": 1,
+        "paired_region_key": null
+      }
+    ],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P07_illegal_parking",
+        "display_name": "P07_positive.mp4",
+        "media_fingerprint": "5b736d876086da8af9651adc8afd5c1c30adbc89f9e9cd94f7e55c69d452d487",
+        "collections": [
+          {
+            "requirement_id": "no_parking_zone",
+            "items": [
+              {
+                "resource_id": "roi_P07_illegal_parking_1",
+                "resource_type": "region",
+                "display_name": "禁停区域 1",
+                "semantic_role": "no_parking_area",
+                "geometry": {
+                  "coordinate_space": "normalized",
+                  "source_width": 960,
+                  "source_height": 720,
+                  "points": [
+                    [
+                      0.18,
+                      0.055
+                    ],
+                    [
+                      0.245,
+                      0.055
+                    ],
+                    [
+                      0.82,
+                      0.99
+                    ],
+                    [
+                      0.42,
+                      0.99
+                    ]
+                  ]
+                },
+                "paired_resource_id": null,
+                "legacy_metadata": {}
+              }
+            ],
+            "completed": true
+          }
+        ],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "result_no_parking_vehicle_stay",
+        "name": "禁停区域持续停留车辆事件",
+        "source_ref": "branch:branch_no_parking_stay",
+        "result_kind": "events",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 30.0,
+      "max_frames": 60,
+      "max_side": 1280,
+      "tile_enabled": false,
+      "tile_width": 640,
+      "tile_height": 640,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": true,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "车辆违停",
+    "description": "检测位于手工标注禁停区域内并持续停留10秒的车辆。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_ebda36ce9a724e4f909fb97120695ecd",
+      "original_instruction": "检测位于手工标注禁停区域内并持续停留10秒的车辆。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.9",
+      "registry_hash": "aa438cb6f572a40745d3b74bc615269dddc38a7ce71a4d35e59c3a0deefb59c2",
+      "response_hash": "52a4f1a0ac6ceca48a64b1e1180fb571043dbc1461e22a3c10a2e4dd193b8b58",
+      "generated_document_hash": "30c23907524e1b9851a8a6b4481009d544368cad909faf1902a8a7d468d09ffb",
+      "generated_at": "2026-10-28T15:35:05.546009+00:00"
+    },
+    "reference_example": {
+      "id": "P07_illegal_parking",
+      "name": "车辆违停",
+      "source_sha256": "cce56b5e518f6e73f692c01806b975147c311744bc5327595b3f6672b65c3ebc",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P07_illegal_parking"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P07_illegal_parking",
+      "kind": "video",
+      "file": "media/P07_illegal_parking.mp4",
+      "sha256": "5a8570a32f64f39de55b4d2822e84c7d96e7d128fd8a079417a7b24f4316e92e",
+      "name": "P07_positive.png",
+      "image_metadata": {
+        "sha256": "5b736d876086da8af9651adc8afd5c1c30adbc89f9e9cd94f7e55c69d452d487",
+        "pixel_image_sha256": "71613ac5df4b50177e12a0b7460ffce2ffd8057d44dc0aa5fb54147f6c95e6ca",
+        "width": 960,
+        "height": 720
+      },
+      "video_metadata": {
+        "sha256": "5a8570a32f64f39de55b4d2822e84c7d96e7d128fd8a079417a7b24f4316e92e",
+        "width": 960,
+        "height": 720,
+        "fps": 2.0,
+        "frame_count": 23,
+        "duration": 11.5,
+        "bytes": 319759,
+        "preview_frame_index": 0
+      }
+    }
+  ],
+  "known_limits": [
+    "示例按禁停区域持续停留10秒判断，不附加速度阈值。",
+    "测试视频含派生素材；多条轨迹事件仍需逐实例审核。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}

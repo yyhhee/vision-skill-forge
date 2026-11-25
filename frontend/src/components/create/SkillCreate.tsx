@@ -178,6 +178,18 @@ export function SkillCreate({
       }
     >
       <main className="creation-page">
+        {!fixture && (
+          <section className="panel" aria-label="真实生成入口">
+            <p>
+              此页仍为前端演示。真实模型生成、服务端保存和图片验证请进入真实技能工作台；演示配置不会自动迁移。
+            </p>
+            <Button
+              onClick={() => requestLeave(() => navigate("/server-skills"))}
+            >
+              使用真实 LLM 创建技能
+            </Button>
+          </section>
+        )}
         <nav className="workflow-steps" aria-label="创建步骤">
           {["创建", "场景（可选）", "编排", "验证"].map((label, i) => (
             <div key={label} className={i === 0 ? "current" : ""}>

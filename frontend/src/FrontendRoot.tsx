@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { App } from "./App";
+import { NewOnlyRoutes } from "./components/authoring/NewOnlyRoutes";
+import { prototypeQaAllowed } from "./data/newNavigation";
 import { readSkill } from "./data/skillRepository";
 import {
   builtInIds,
@@ -18,6 +19,7 @@ const SkillLibrary = lazy(() =>
     default: m.SkillLibrary,
   })),
 );
+const App = lazy(() => import("./App").then((m) => ({ default: m.App })));
 const SkillCreate = lazy(() =>
   import("./components/create/SkillCreate").then((m) => ({
     default: m.SkillCreate,
@@ -36,6 +38,21 @@ const CapabilityManagement = lazy(() =>
 const RunHistory = lazy(() =>
   import("./components/history/RunHistory").then((m) => ({
     default: m.RunHistory,
+  })),
+);
+const AuthoringWorkspace = lazy(() =>
+  import("./components/authoring/AuthoringWorkspace").then((m) => ({
+    default: m.AuthoringWorkspace,
+  })),
+);
+const UnifiedSkills = lazy(() =>
+  import("./components/authoring/UnifiedSkills").then((m) => ({
+    default: m.UnifiedSkills,
+  })),
+);
+const UnifiedCreate = lazy(() =>
+  import("./components/authoring/UnifiedCreate").then((m) => ({
+    default: m.UnifiedCreate,
   })),
 );
 
@@ -100,40 +117,98 @@ export function FrontendRoot() {
     };
   }, []);
   const fixture = new URLSearchParams(location.search).get("fixture") ?? "";
+  const qa = prototypeQaAllowed(
+    import.meta.env.VITE_VSF_PROTOTYPE_QA,
+    import.meta.env.VITE_VSF_UNIFIED_AUTHORING,
+    fixture,
+    new URLSearchParams(location.search).get("legacy"),
+  );
+  if (!qa) return <NewOnlyRoutes key={route} navigate={navigateLocal} />;
+  // Explicit compatibility mode, never a data-driven fallback when the API fails.
+  const legacy = new URLSearchParams(location.search).get("legacy") === "1";
+  const unified =
+    import.meta.env.VITE_VSF_UNIFIED_AUTHORING !== "0" && !fixture && !legacy;
+  const go = (url: string) => {
+    if (legacy) {
+      const target = new URL(url, location.origin);
+      target.searchParams.set("legacy", "1");
+      navigateLocal(target.pathname + target.search);
+    } else navigateLocal(url);
+  };
+  const canonicalEditor = location.pathname.match(
+    /^\/skills\/(skill_[0-9a-f]{32})\/editor\/?$/,
+  );
+  if (unified && canonicalEditor)
+    return (
+      <Suspense fallback={<main className="run-page">正在加载技能…</main>}>
+        <AuthoringWorkspace
+          key={canonicalEditor[1]}
+          initialSkillId={canonicalEditor[1]}
+          navigate={go}
+        />
+      </Suspense>
+    );
+  if (unified && location.pathname === "/skills/new")
+    return (
+      <Suspense fallback={<main className="run-page">正在加载创建页…</main>}>
+        <UnifiedCreate
+          key={route}
+          exampleId={new URLSearchParams(location.search).get("example") ?? ""}
+          navigate={go}
+        />
+      </Suspense>
+    );
+  if (unified && ["/skills", "/skills/", "/"].includes(location.pathname))
+    return (
+      <Suspense fallback={<main className="run-page">正在加载技能库…</main>}>
+        <UnifiedSkills navigate={go} />
+      </Suspense>
+    );
   const libraryUrl = `/skills${fixture ? `?fixture=${encodeURIComponent(fixture)}` : ""}`;
   const modelsUrl = `/settings/models${fixture ? "?fixture=models" : ""}`;
   const capabilitiesUrl = `/settings/capabilities${fixture ? "?fixture=capabilities" : ""}`;
   const historyUrl = `/runs${fixture ? "?fixture=run-history" : ""}`;
+  if (location.pathname === "/server-skills")
+    if (fixture)
+      return (
+        <main className="run-page">
+          <h1>演示比较状态不访问服务器</h1>
+          <p>服务端草稿入口不能与 fixture 演示混用。</p>
+          <Button onClick={() => navigateLocal("/skills?fixture=01")}>
+            返回演示技能库
+          </Button>
+        </main>
+      );
+    else
+      return (
+        <Suspense
+          fallback={<main className="run-page">正在加载服务端草稿…</main>}
+        >
+          <AuthoringWorkspace navigate={go} />
+        </Suspense>
+      );
   if (location.pathname === "/runs" || location.pathname === "/runs/")
     return (
       <Suspense fallback={<main className="run-page">正在加载运行记录…</main>}>
-        <RunHistory key={fixture} fixture={fixture} navigate={navigateLocal} />
+        <RunHistory key={fixture} fixture={fixture} navigate={go} />
       </Suspense>
     );
   if (location.pathname === "/settings/capabilities")
     return (
       <Suspense fallback={<main className="run-page">正在加载能力管理…</main>}>
-        <CapabilityManagement
-          key={fixture}
-          fixture={fixture}
-          navigate={navigateLocal}
-        />
+        <CapabilityManagement key={fixture} fixture={fixture} navigate={go} />
       </Suspense>
     );
   if (location.pathname === "/settings/models")
     return (
       <Suspense fallback={<main className="run-page">正在加载模型配置…</main>}>
-        <ModelConnections
-          key={fixture}
-          fixture={fixture}
-          navigate={navigateLocal}
-        />
+        <ModelConnections key={fixture} fixture={fixture} navigate={go} />
       </Suspense>
     );
   if (location.pathname === "/skills/new")
     return (
       <Suspense fallback={<main className="run-page">正在加载创建页…</main>}>
-        <SkillCreate fixture={fixture} navigate={navigateLocal} />
+        <SkillCreate fixture={fixture} navigate={go} />
       </Suspense>
     );
   if (["/skills", "/skills/", "/"].includes(location.pathname))
@@ -145,7 +220,7 @@ export function FrontendRoot() {
           startCreating={
             new URLSearchParams(location.search).get("create") === "template"
           }
-          navigate={navigateLocal}
+          navigate={go}
         />
       </Suspense>
     );
@@ -191,10 +266,10 @@ export function FrontendRoot() {
   return (
     <App
       key={skillId + fixture}
-      onOpenLibrary={() => navigateLocal(libraryUrl)}
-      onOpenModels={() => navigateLocal(modelsUrl)}
-      onOpenCapabilities={() => navigateLocal(capabilitiesUrl)}
-      onOpenHistory={() => navigateLocal(historyUrl)}
+      onOpenLibrary={() => go(libraryUrl)}
+      onOpenModels={() => go(modelsUrl)}
+      onOpenCapabilities={() => go(capabilitiesUrl)}
+      onOpenHistory={() => go(historyUrl)}
     />
   );
 }

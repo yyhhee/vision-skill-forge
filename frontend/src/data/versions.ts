@@ -219,7 +219,7 @@ export function assertVersionDocument(
       text(doc.final.id) &&
       text(doc.final.label) &&
       text(doc.final.type) &&
-      ["AND", "OR", "NOT"].includes(doc.final.operator) &&
+      ["AND", "OR"].includes(doc.final.operator) &&
       strings(doc.final.members),
   );
   for (const o of doc.outputs)

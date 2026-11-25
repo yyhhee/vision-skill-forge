@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from .visual_catalog import COLOR_NAMES
@@ -198,6 +198,7 @@ def build_default_registry() -> OperatorRegistry:
             {
                 "targets": _p("target_list", required=True),
                 "query_prompt": _p("string"),
+                "repetition_penalty": _p("number", minimum=1.0, maximum=2.0),
                 "phrase_selection": _p(
                     "string", choices=("all_phrases", "primary_per_target")
                 ),
@@ -242,6 +243,15 @@ def build_default_registry() -> OperatorRegistry:
                 "labels": _p("nonempty_string_list", required=True),
                 "mode": _p("string", choices=("include", "exclude")),
             },
+        ),
+        OperatorDefinition(
+            "objects.from_entities@1.0",
+            "实体转可定位目标样本",
+            "frame",
+            {"entities": "EntitySet"},
+            "ObjectSet",
+            {},
+            "保留目标标识、类别、框和帧时间；轨迹实体显式展开已有历史框，不推理、不去重、不制造新框。",
         ),
         OperatorDefinition(
             "objects.merge@1.0",
@@ -493,17 +503,18 @@ def build_default_registry() -> OperatorRegistry:
             "measure.count@1.0",
             "目标计数",
             "frame",
-            {"entities": "CountableSet", "objects": "EntitySet"},
+            {"entities": "CountableSet", "objects": "EntitySet", "frames": "FrameSet"},
             "ScalarSet",
             {"scope": "frame", "group_by": "none"},
-            "按显式作用域统计对象帧数、唯一轨迹或唯一事件；不把视频逐帧框累计成目标数量。",
+            "按显式作用域统计对象帧数、唯一轨迹或唯一事件；不把视频逐帧框累计成目标数量。显式传入frames时补齐空帧零计数；labels声明按类零计数范围。",
             {
                 "scope": _p(
                     "string", choices=("frame", "unique")
                 ),
                 "group_by": _p("string", choices=("none", "label")),
+                "labels": _p("nonempty_string_list"),
             },
-            optional_inputs=frozenset({"entities", "objects"}),
+            optional_inputs=frozenset({"entities", "objects", "frames"}),
         ),
         OperatorDefinition(
             "measure.speed@1.0",
@@ -1077,20 +1088,22 @@ def build_default_registry() -> OperatorRegistry:
             "reduce.count@1.0",
             "通用集合计数",
             "aggregate",
-            {"sets": "CountableSet"},
+            {"sets": "CountableSet", "frames": "FrameSet"},
             "ScalarSet",
             {},
             "对普通集合逐帧计数，或对 ScopedSet 的每个动态范围分别计数。",
+            optional_inputs=frozenset({"frames"}),
         ),
         OperatorDefinition(
             "reduce.exists@1.0",
             "集合存在归约",
             "aggregate",
-            {"sets": "CountableSet"},
+            {"sets": "CountableSet", "frames": "FrameSet"},
             "ConditionSet",
             {"scope": "global"},
-            "将目标、轨迹、目标对或动态分组显式归约为存在条件；可保留实体身份供逐目标持续判断。",
+            "将目标、轨迹、目标对或动态分组显式归约为存在条件；可保留实体身份供逐目标持续判断。显式传入frames时补齐空帧false；不为不存在的实体虚构身份。",
             {"scope": _p("string", choices=("global", "entity"))},
+            optional_inputs=frozenset({"frames"}),
         ),
         OperatorDefinition(
             "reduce.all@1.0",
@@ -1220,6 +1233,69 @@ def build_default_registry() -> OperatorRegistry:
             optional_inputs=frozenset({"objects", "tracks", "events", "measurements", "regions", "directions"}),
         ),
     ]
+    definitions.extend([
+        OperatorDefinition("event.union@1.0", "任一事件成立", "stream", {"events": "EventSet"}, "EventSet", {"label": "event"}, "合并显式事件来源并保留各自实体身份、资格时间和来源，不把任一事件变成全局第0秒状态。", {"label": _p("string")}),
+        OperatorDefinition(
+            "event.to_condition@1.0", "按实际画面时间读取事件状态", "stream",
+            {"events": "EventSet", "frames": "FrameSet"}, "ConditionSet", {"scope": "global"},
+            "按真实帧时间投影事件，成立从实际资格时间开始，不提前到持续条件开始前；可逐事件实体保留身份或按当前画面汇总。",
+            {"scope": _p("string", choices=("global", "entity"))},
+        ),
+        OperatorDefinition(
+            "temporal.qualify@1.1", "按真实采样区间判断时间", "stream", {"condition": "ConditionSet"}, "EventSet",
+            {"mode": "continuous", "duration_seconds": 0.0, "allowed_gap_seconds": 0.0, "window_seconds": None, "required_ratio": 1.0, "trigger_mode": "once", "identity_scope": "source"},
+            "累计仅积分已经观测到的实际时间区间，不外推末帧；窗口占比等待完整窗口，缺帧不作为满足；once 为同一身份首次获得资格。",
+            {"mode": _p("string", choices=("immediate", "continuous", "cumulative", "ratio")), "duration_seconds": _p("number", minimum=0), "allowed_gap_seconds": _p("number", minimum=0), "window_seconds": _p("number_or_null", minimum=0), "required_ratio": _p("number", minimum=0, maximum=1), "trigger_mode": _p("string", choices=("once", "continuous")), "identity_scope": _p("string", choices=("source", "global", "object", "track", "pair", "region"))},
+        ),
+        OperatorDefinition("objects.copy@1.0", "独立实体快照", "frame", {"objects": "ObjectSet"}, "ObjectSet", {}, "复制实体及其元数据，为可变轨迹身份建立独立分支快照，不改变共享上游结果。"),
+        OperatorDefinition(
+            "media.video_bound@1.0", "校验标注视频并读取", "media", {"media": "Media"}, "Video", {},
+            "先校验原始视频文件SHA-256与尺寸；不一致则在采样和检测前失败。",
+            {"sha256": _p("string", required=True), "width": _p("integer", required=True, minimum=1), "height": _p("integer", required=True, minimum=1)},
+        ),
+        OperatorDefinition(
+            "measure.heading@1.1", "按原图比例计算运动方向", "stream", {"tracks": "TrackSet"}, "VectorSet",
+            {"window_frames": 5, "min_displacement_ratio": 0.02, "min_displacement_box_ratio": 0.0},
+            "将用户配置的位移占原图对角线比例按每条轨迹的原始尺寸计算，不依赖未知的编译时像素尺寸。",
+            {"window_frames": _p("integer", minimum=2), "min_displacement_ratio": _p("number", minimum=0, maximum=1), "min_displacement_box_ratio": _p("number", minimum=0, maximum=1)},
+        ),
+        OperatorDefinition(
+            "media.image_bound@1.0", "校验标注原图并读取", "media", {"media": "Media"}, "FrameSet", {},
+            "先校验原始文件SHA-256，再按EXIF方向归一化；尺寸必须与标注一致，否则在检测前失败。",
+            {"sha256": _p("string", required=True), "width": _p("integer", required=True, minimum=1), "height": _p("integer", required=True, minimum=1)},
+        ),
+        OperatorDefinition(
+            "objects.filter_by_regions@1.1", "按真实多边形区域筛选", "frame", {"objects": "ObjectSet", "regions": "RegionSet"}, "ObjectSet",
+            {"membership_mode": "center", "overlap_threshold": 0.3, "keep": "inside"},
+            "按实际简单多边形并集筛选。中心在边界上算区域内；任意重叠须有正面积，重叠比例为交集面积/目标框面积。不以区域外接矩形代替多边形，区域集合为空时失败。",
+            {"membership_mode": _p("string", choices=("center", "overlap", "overlap_ratio")), "overlap_threshold": _p("number", minimum=0, maximum=1), "keep": _p("string", choices=("inside", "outside"))},
+        ),
+        OperatorDefinition(
+            "measure.region_count@1.1", "各区域独立计数", "frame", {"objects": "ObjectSet", "regions": "RegionSet", "frames": "FrameSet"}, "ScalarSet", {},
+            "按中心是否在真实多边形内逐区域、逐帧独立计数，边界算内，空区域输出0。重叠区域分别计数，不抢占首个区域；区域并集总数应另用并集筛选后计数。",
+        ),
+    ])
+    tracker = next(definition for definition in definitions if definition.op == "track.iou@1.0")
+    definitions.append(replace(tracker, op="track.iou@1.1", display_name="独立来源的目标跟踪", fixed_rule_text=tracker.fixed_rule_text + " 每个跟踪节点使用独立身份命名空间；不同跟踪器不能靠相同编号冒充同一目标。"))
+    regional_count = next(definition for definition in definitions if definition.op == "measure.region_count@1.1")
+    definitions.append(replace(regional_count, op="measure.region_count@1.2", fixed_rule_text=regional_count.fixed_rule_text + " 每个计数观测保留同帧同时间的贡献目标身份，供结果证据绘制使用。"))
+    count = next(definition for definition in definitions if definition.op == "measure.count@1.0")
+    definitions.append(replace(count, op="measure.count@1.1", display_name="带目标证据的逐帧计数",
+        input_types={"objects": "ObjectSet", "frames": "FrameSet"}, optional_inputs=frozenset({"frames"}),
+        parameters={**count.parameters, "scope": _p("string", choices=("frame",))},
+        fixed_rule_text="逐帧计数并保留同帧同时间的精确贡献目标身份，不推断其它来源的目标。"))
+    definitions.append(OperatorDefinition(
+        "evidence.from_count@1.0", "计数结果的目标与数值证据", "final",
+        {"objects": "ObjectSet", "measurements": "ScalarSet", "events": "EventSet"}, "EvidenceSet",
+        {"mode": "count"},
+        "仅按计数观测保留的目标ID、帧号、时间戳提取证据。事件模式仅使用同一身份的已确认事件及其实际资格观察区间；不将原始检测全部作为告警证据。",
+        {"mode": _p("string", choices=("count", "event"))}, frozenset({"events"}),
+    ))
+    draw = next(definition for definition in definitions if definition.op == "output.draw@1.0")
+    definitions.append(replace(draw, op="output.draw@1.1", input_types={**draw.input_types, "evidence": "EvidenceSet"},
+        defaults={**draw.defaults, "use_display_names": True}, parameters={**draw.parameters, "use_display_names": _p("boolean")},
+        optional_inputs=draw.optional_inputs | frozenset({"evidence"}),
+        fixed_rule_text=draw.fixed_rule_text + " 可绘制精确帧证据中的目标、区域与计数；资格建立前只展示证据，不提前显示事件标签。"))
     return OperatorRegistry(definitions)
 
 

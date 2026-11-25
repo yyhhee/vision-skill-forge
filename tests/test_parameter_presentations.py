@@ -30,6 +30,22 @@ def test_unknown_parameter_still_has_safe_schema_derived_help():
     assert presentation.level == "tuning"
 
 
+def test_media_fingerprint_is_explained_as_a_system_managed_resource():
+    presentation = parameter_presentation("sha256")
+    assert presentation.label == "原始文件指纹"
+    assert presentation.level == "resource"
+    assert "系统" in presentation.detail and "不要手工修改" in presentation.detail
+    assert presentation.value_transform is None
+
+
+def test_direction_gate_uses_original_image_percentage_not_pixel_distance():
+    presentation = parameter_presentation("min_displacement_ratio")
+    assert presentation.label == "判定已移动的最小位移比例"
+    assert presentation.unit == "%原图对角线"
+    assert presentation.value_transform == "percent_to_ratio"
+    assert "原始图像尺寸" in presentation.detail
+
+
 def test_registered_atom_parameters_and_choices_use_business_language():
     registry = build_default_registry()
     technical_labels = []

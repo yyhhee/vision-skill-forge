@@ -27,6 +27,12 @@ class ParameterPresentation:
 
 
 _PRESENTATIONS: dict[str, ParameterPresentation] = {
+    "sha256": ParameterPresentation(
+        "原始文件指纹",
+        "确认本次输入与保存标注时使用的是同一份原始文件。",
+        "由系统根据文件内容生成并校验。文件发生变化时，运行会在检测前停止；请重新选择对应媒体并确认标注，不要手工修改指纹以绕过校验。",
+        level="resource",
+    ),
     "iou_threshold": ParameterPresentation(
         "同一目标匹配要求",
         "相邻帧目标框重叠达到该比例时，才认为是同一目标。",
@@ -74,6 +80,16 @@ _PRESENTATIONS: dict[str, ParameterPresentation] = {
         "更稳定但可能漏掉小位移。",
         "更灵敏但更容易受框抖动影响。",
         value_transform="screen_diagonal_percent",
+    ),
+    "min_displacement_ratio": ParameterPresentation(
+        "判定已移动的最小位移比例",
+        "按原图对角线的比例设置计算运动方向所需的最小位移。",
+        "系统按每条轨迹的原始图像尺寸换算距离，缩放和切片不改变该比例的含义。调大可减少框抖动误判，调小更容易识别小位移；同时启用远处小目标位移灵敏度时，可按目标框尺寸降低实际门槛。",
+        "%原图对角线",
+        "1%–3%",
+        "移动要求更明显，抖动误判更少。",
+        "方向响应更灵敏，但更容易把框抖动当作移动。",
+        value_transform="percent_to_ratio",
     ),
     "min_displacement_box_ratio": ParameterPresentation(
         "远处小目标位移灵敏度",
@@ -186,10 +202,21 @@ _PRESENTATIONS: dict[str, ParameterPresentation] = {
         "控制是否在每个目标框旁显示人员、车辆等类别文字。",
         "密集场景关闭后框线更清楚，目标类别仍保存在结果明细中。",
     ),
+    "use_display_names": ParameterPresentation(
+        "标注使用显示名称",
+        "用区域和目标的可读名称显示标注。",
+        "结果标注使用保存的业务名称；技术标识仍保留在运行记录中，便于追溯。",
+    ),
+    "repetition_penalty": ParameterPresentation(
+        "防止重复输出",
+        "控制模型反复生成相同内容的倾向，默认 1.05。",
+        "这与检测后的框去重不同。可在 1 到 2 之间调整；反复输出时适度提高，修改后需重新验证，也可能影响检出。",
+        level="tuning",
+    ),
     "show_event_labels": ParameterPresentation(
-        "框上显示事件名称",
-        "控制是否只在触发事件的目标框旁显示逆行、摔倒等业务事件名称。",
-        "可关闭普通类别名称、保留事件名称，避免密集场景文字遮挡目标。",
+        "显示事件名称与状态",
+        "控制结果中的事件文字或区域状态摘要。",
+        "目标事件可在框旁显示，区域事件在摘要中说明；显示时间遵循所选事件窗口，避免把长事件名称重复贴满画面。",
     ),
     "show_track_id": ParameterPresentation(
         "框上显示轨迹编号",

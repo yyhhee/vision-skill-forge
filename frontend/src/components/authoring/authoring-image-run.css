@@ -1,0 +1,302 @@
+.authoring-image-run {
+  min-width: 0;
+  color: #24324b;
+}
+.authoring-image-run .image-validation-heading,
+.authoring-image-run .image-validation-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.authoring-image-run .image-validation-heading {
+  margin-bottom: 16px;
+}
+.authoring-image-run .image-validation-heading h2 {
+  margin: 0 0 5px;
+  font-size: 22px;
+}
+.authoring-image-run .image-validation-heading p,
+.authoring-image-run .image-validation-card p {
+  margin: 0 0 12px;
+  color: #62728b;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.authoring-image-run .image-validation-heading p {
+  margin: 0;
+}
+.authoring-image-run .image-validation-version,
+.authoring-image-run .image-validation-badge {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 6px;
+  color: #63718a;
+  background: #f2f5fa;
+  font-size: 12px;
+}
+.authoring-image-run .image-validation-badge.is-ready {
+  color: #08735d;
+  background: #edf9f3;
+}
+.authoring-image-run .image-validation-steps {
+  display: flex;
+  gap: 28px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: #68758a;
+}
+.authoring-image-run .image-validation-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.authoring-image-run .image-validation-steps li > span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #dbe3f0;
+  border-radius: 50%;
+  background: #fff;
+}
+.authoring-image-run .image-validation-steps li[data-complete="true"] {
+  color: #4f46e5;
+}
+.authoring-image-run .image-validation-steps li[data-complete="true"] > span {
+  background: #eeedff;
+  border-color: #c7c3fc;
+}
+.authoring-image-run .image-validation-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(300px, 1.2fr);
+  align-items: start;
+  gap: 16px;
+}
+.authoring-image-run .image-validation-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #dfe6f2;
+  border-radius: 10px;
+  background: #fff;
+}
+.authoring-image-run .image-validation-card > header {
+  margin-bottom: 12px;
+}
+.authoring-image-run .image-validation-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.authoring-image-run .image-validation-card > header h3 {
+  margin: 0;
+}
+.authoring-image-run .image-validation-model {
+  display: grid;
+  gap: 4px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f6;
+  font-size: 12px;
+  color: #6f7e94;
+}
+.authoring-image-run .image-validation-model strong {
+  color: #33435d;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 500;
+}
+.authoring-image-run .image-validation-technical {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #63728a;
+}
+.authoring-image-run .image-validation-technical summary {
+  cursor: pointer;
+}
+.authoring-image-run .image-validation-technical p {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.authoring-image-run .image-validation-image-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.authoring-image-run label.image-validation-upload {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #cfcdf9;
+  border-radius: 7px;
+  color: #4f46e5;
+  background: #f7f6ff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.authoring-image-run .image-validation-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.authoring-image-run .image-validation-upload:focus-within {
+  outline: 2px solid #7770ed;
+  outline-offset: 2px;
+}
+.authoring-image-run .image-validation-upload:has(input:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+.authoring-image-run .image-validation-empty {
+  display: flex;
+  min-height: 142px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  border: 1px dashed #d7dfec;
+  border-radius: 8px;
+  background: #f8faff;
+  color: #6e7e96;
+  font-size: 13px;
+}
+.authoring-image-run .image-validation-empty small {
+  font-size: 11px;
+}
+.authoring-image-run .image-validation-picture figure {
+  margin: 14px 0 0;
+}
+.authoring-image-run .image-validation-picture figure img {
+  max-height: 260px;
+  margin: 0 auto;
+}
+.authoring-image-run .image-validation-picture figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  color: #6b7b92;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.authoring-image-run .image-validation-picture figcaption strong {
+  font-weight: 500;
+  color: #344661;
+}
+.authoring-image-run p.image-validation-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+.authoring-image-run .image-validation-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 16px;
+}
+.authoring-image-run .image-validation-start > div {
+  min-width: 0;
+}
+.authoring-image-run .image-validation-start > .button {
+  flex: 0 0 auto;
+}
+.authoring-image-run .image-validation-start > .button:disabled {
+  background: #e8ebf1;
+  border-color: #d9dfe9;
+  color: #59677c;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.authoring-image-run .image-validation-prerequisites {
+  margin-top: 10px;
+  color: #53647d;
+  font-size: 12px;
+}
+.authoring-image-run .image-validation-prerequisites p {
+  margin: 0 0 4px;
+  font-size: inherit;
+}
+.authoring-image-run .image-validation-prerequisites ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.7;
+}
+.authoring-image-run .image-validation-prerequisites .button {
+  min-height: 28px;
+  margin: 3px 0 3px 8px;
+  padding: 3px 9px;
+  font-size: 12px;
+  vertical-align: middle;
+}
+.authoring-image-run .image-validation-prerequisites li {
+  overflow-wrap: anywhere;
+}
+.authoring-image-run .authoring-consent {
+  gap: 8px;
+  margin: 0;
+  color: #455670;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.authoring-image-run [role="alert"] {
+  color: #b42318;
+}
+.authoring-image-run .image-validation-error {
+  padding: 12px 16px;
+  border: 1px solid #f2c8c4;
+  border-radius: 8px;
+  background: #fff7f6;
+  font-size: 13px;
+}
+.authoring-image-run .image-validation-results,
+.authoring-image-run .image-validation-history {
+  margin-top: 16px;
+}
+.authoring-image-run .image-validation-results > article {
+  padding: 16px 0;
+  border-top: 1px solid #e9edf5;
+}
+.authoring-image-run .image-validation-history > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.authoring-image-run .image-validation-history > p {
+  margin-top: 12px;
+}
+.authoring-image-run .image-validation-history ul {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 1100px) {
+  .authoring-image-run .image-validation-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .authoring-image-run .image-validation-start {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .authoring-image-run .image-validation-steps {
+    gap: 14px;
+    font-size: 12px;
+  }
+  .authoring-image-run .image-validation-card {
+    padding: 16px;
+  }
+}

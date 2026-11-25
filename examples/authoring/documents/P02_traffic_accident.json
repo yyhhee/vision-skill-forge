@@ -1,0 +1,214 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P02_traffic_accident",
+  "version": "2026.10.29.1",
+  "document_sha256": "998fd34ca4db4627ee26bd771fda7aaade8245d00ec8a7fa0737918f3eb51e5a",
+  "document": {
+    "media_requirement": "image",
+    "branches": [
+      {
+        "key": "visible_vehicle_accident",
+        "name": "可见事故车辆外观",
+        "media_type": "image",
+        "logic": "OR",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "collision_vehicle",
+            "name": "碰撞车辆",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "vehicle_collision"
+              ],
+              "phrases": "vehicle in a collision",
+              "business_label": "碰撞车辆"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "overturned_vehicle",
+            "name": "侧翻车辆",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "overturned_vehicle"
+              ],
+              "phrases": "overturned vehicle",
+              "business_label": "侧翻车辆"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "damaged_vehicle",
+            "name": "受损车辆",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "damaged_vehicle"
+              ],
+              "phrases": "damaged vehicle",
+              "business_label": "受损车辆"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      }
+    ],
+    "resources": [],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P02_traffic_accident",
+        "display_name": "P02_traffic_accident.jpg",
+        "media_fingerprint": "934f76fe83125f6dfce1445791dd8daa0656785dd58f903743f1a6cfef942a47",
+        "collections": [],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "result_collision_vehicles",
+        "name": "碰撞车辆标注",
+        "source_ref": "condition:collision_vehicle",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_overturned_vehicles",
+        "name": "侧翻车辆标注",
+        "source_ref": "condition:overturned_vehicle",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_damaged_vehicles",
+        "name": "受损车辆标注",
+        "source_ref": "condition:damaged_vehicle",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 30.0,
+      "max_frames": 60,
+      "max_side": 1280,
+      "tile_enabled": false,
+      "tile_width": 640,
+      "tile_height": 640,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": true,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "交通事故检测",
+    "description": "检测车辆碰撞、侧翻或受损车辆形成的可见事故外观。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_9b919e9b57d94afcb7ab1f4c4692c449",
+      "original_instruction": "检测车辆碰撞、侧翻或受损车辆形成的可见事故外观。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.8",
+      "registry_hash": "aa438cb6f572a40745d3b74bc615269dddc38a7ce71a4d35e59c3a0deefb59c2",
+      "response_hash": "0a9ecaed1998ca03eb0f31054787e33218ccaeb29015725872d5a96cfface0f0",
+      "generated_document_hash": "4c184183fe35b86d52747551201a18fcfa34765db664a74fcf0d37d7c4df612f",
+      "generated_at": "2026-10-28T10:27:54.158487+00:00"
+    },
+    "reference_example": {
+      "id": "P02_traffic_accident",
+      "name": "交通事故检测",
+      "source_sha256": "d7467592e5618f24043503f0e2bd3c81111046e95b8091b4b153122253b69900",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P02_traffic_accident"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P02_traffic_accident",
+      "kind": "image",
+      "file": "media/P02_traffic_accident.jpg",
+      "sha256": "934f76fe83125f6dfce1445791dd8daa0656785dd58f903743f1a6cfef942a47",
+      "name": "P02_traffic_accident.jpg",
+      "image_metadata": {
+        "sha256": "934f76fe83125f6dfce1445791dd8daa0656785dd58f903743f1a6cfef942a47",
+        "pixel_image_sha256": "35472d46f3baa4c02ad93d6dcf1391a421725e28d72cf803726cb09b2edf730a",
+        "width": 315,
+        "height": 368
+      },
+      "video_metadata": null
+    }
+  ],
+  "known_limits": [
+    "多个语义结果可能覆盖同一车辆，不能直接相加作为唯一车辆数。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}

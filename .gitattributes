@@ -1,0 +1,3 @@
+# The example manifest records SHA-256 of these files as stored.
+examples/authoring/documents/*.json -text whitespace=cr-at-eol
+examples/authoring/media/** -text

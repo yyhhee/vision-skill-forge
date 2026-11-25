@@ -1,0 +1,348 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P13_bridge_damage",
+  "version": "2026.10.29.1",
+  "document_sha256": "db462c8c9222409343a143c06771ce6f7bd3f8b2e0a4fab4c9c123bc300b881d",
+  "document": {
+    "media_requirement": "image",
+    "branches": [
+      {
+        "key": "branch_exposed_rebar",
+        "name": "桥梁露筋病害",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_exposed_rebar",
+            "name": "露筋",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "exposed_rebar"
+              ],
+              "phrases": "exposed reinforcing steel bar visible on concrete surface",
+              "business_label": "露筋"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      },
+      {
+        "key": "branch_crack",
+        "name": "桥梁裂纹病害",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_crack",
+            "name": "裂纹",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "bridge_crack"
+              ],
+              "phrases": "crack line on concrete bridge structure",
+              "business_label": "裂纹"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      },
+      {
+        "key": "branch_corrosion",
+        "name": "桥梁锈蚀病害",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_corrosion",
+            "name": "锈蚀",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "corrosion"
+              ],
+              "phrases": "rusted corroded area on bridge structure",
+              "business_label": "锈蚀"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      },
+      {
+        "key": "branch_seepage",
+        "name": "桥梁渗水病害",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_seepage",
+            "name": "渗水",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "water_seepage"
+              ],
+              "phrases": "water seepage stain on concrete surface",
+              "business_label": "渗水"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      },
+      {
+        "key": "branch_spalling",
+        "name": "桥梁混凝土剥落病害",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_spalling",
+            "name": "混凝土剥落",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "concrete_spalling"
+              ],
+              "phrases": "spalled concrete fragment broken off surface",
+              "business_label": "混凝土剥落"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      }
+    ],
+    "resources": [],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P13_bridge_damage",
+        "display_name": "P13.png",
+        "media_fingerprint": "458c8f88e1a867651803eaef0bf5b06f43333baf146968450b0e7cffac727736",
+        "collections": [],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "result_exposed_rebar",
+        "name": "露筋标注列表",
+        "source_ref": "condition:detect_exposed_rebar",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_crack",
+        "name": "裂纹标注列表",
+        "source_ref": "condition:detect_crack",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_corrosion",
+        "name": "锈蚀标注列表",
+        "source_ref": "condition:detect_corrosion",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_seepage",
+        "name": "渗水标注列表",
+        "source_ref": "condition:detect_seepage",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_spalling",
+        "name": "混凝土剥落标注列表",
+        "source_ref": "condition:detect_spalling",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 30.0,
+      "max_frames": 60,
+      "max_side": 1280,
+      "tile_enabled": false,
+      "tile_width": 640,
+      "tile_height": 640,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": true,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "桥梁病害",
+    "description": "识别桥梁病害露筋、裂纹、锈蚀、渗水、混凝土剥落。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_ad1b5f6de7a44b80a7043627964dae52",
+      "original_instruction": "识别桥梁病害露筋、裂纹、锈蚀、渗水、混凝土剥落。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.8",
+      "registry_hash": "aa438cb6f572a40745d3b74bc615269dddc38a7ce71a4d35e59c3a0deefb59c2",
+      "response_hash": "fc58217cfc97b51316c7618dbeba36d163ffc090e6d7cbda8b9b57d2bedce8b3",
+      "generated_document_hash": "8e457ed484921b366893e34561246c0f7f0dfc1c6ebf75207ec2b924a19b8768",
+      "generated_at": "2026-10-28T10:33:39.975063+00:00"
+    },
+    "reference_example": {
+      "id": "P13_bridge_damage",
+      "name": "桥梁病害",
+      "source_sha256": "ef032041bc4ff72a409b9cb580357d54b53ccd38fc31005863e4ba7207133873",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P13_bridge_damage"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P13_bridge_damage",
+      "kind": "image",
+      "file": "media/P13_bridge_damage.png",
+      "sha256": "458c8f88e1a867651803eaef0bf5b06f43333baf146968450b0e7cffac727736",
+      "name": "P13.png",
+      "image_metadata": {
+        "sha256": "458c8f88e1a867651803eaef0bf5b06f43333baf146968450b0e7cffac727736",
+        "pixel_image_sha256": "902d798736084b0502027b09a9e6028d78e969606b60d85e33e24d7267b862e7",
+        "width": 2432,
+        "height": 1728
+      },
+      "video_metadata": null
+    }
+  ],
+  "known_limits": [
+    "Rex 对干净表面及正常桥梁接缝控制样本仍有误检。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}

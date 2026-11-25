@@ -1,0 +1,81 @@
+.runtime-result-table {
+  min-width: 0;
+  margin: 14px 0;
+  color: #172541;
+}
+.runtime-result-table > header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.runtime-result-table h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.runtime-result-table > header > span,
+.runtime-result-table > small,
+.runtime-result-pagination > span {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.runtime-result-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dce5f2;
+  border-radius: 6px;
+}
+.runtime-result-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.runtime-result-table th,
+.runtime-result-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e7edf5;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.runtime-result-table th {
+  background: #f4f8ff;
+  color: #465a77;
+  font-size: 12px;
+  font-weight: 600;
+}
+.runtime-result-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.runtime-result-table td:first-child {
+  min-width: 100px;
+  max-width: 320px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.runtime-result-table-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.runtime-result-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0;
+}
+.runtime-result-pagination > span {
+  margin-right: auto;
+}
+.runtime-result-pagination .button {
+  min-height: 30px;
+  padding: 5px 10px;
+  font-size: 12px;
+}

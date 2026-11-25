@@ -1,0 +1,161 @@
+.modal:has(.authoring-skill-settings) {
+  width: min(560px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  border-radius: 8px;
+  background: #fff;
+}
+.modal[open]:has(.authoring-skill-settings) {
+  display: flex;
+  flex-direction: column;
+}
+.modal:has(.authoring-skill-settings) > header,
+.modal:has(.authoring-skill-settings) > footer {
+  flex-shrink: 0;
+}
+.modal:has(.authoring-skill-settings) > .modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+}
+.authoring-skill-settings {
+  color: #233750;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.authoring-skill-settings .authoring-skill-settings-intro {
+  margin: 0 0 20px;
+  color: #65768f;
+  font-size: 13px;
+}
+.authoring-skill-settings-fields {
+  display: grid;
+  gap: 17px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.authoring-skill-settings .authoring-skill-settings-fields > label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.authoring-skill-settings-fields input,
+.authoring-skill-settings-fields select,
+.authoring-skill-settings-fields textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid #d8e2ef;
+  border-radius: 6px;
+  background: #fff;
+  color: #233750;
+  font: inherit;
+  line-height: 1.5;
+}
+.authoring-skill-settings-fields textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+.authoring-skill-settings-fields small {
+  color: #65768f;
+  font-size: 12px;
+  font-weight: 400;
+}
+.authoring-skill-settings-review {
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+.authoring-skill-settings-more {
+  margin-top: 22px;
+  border-top: 1px solid #e4eaf3;
+  padding-top: 15px;
+}
+.authoring-skill-settings-more > summary {
+  cursor: pointer;
+  color: #536b8e;
+  font-size: 13px;
+  font-weight: 500;
+}
+.authoring-skill-settings-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+}
+.authoring-skill-settings-tools .button,
+.authoring-skill-settings-tools .authoring-skill-settings-import {
+  min-height: 34px;
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.authoring-skill-settings .authoring-skill-settings-import {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #dce5f2;
+  border-radius: 6px;
+  background: #fff;
+  color: #233750;
+  cursor: pointer;
+}
+.authoring-skill-settings-import input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+}
+.authoring-skill-settings-import:has(input:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+.authoring-skill-settings-import:focus-within,
+.authoring-skill-settings-fields :is(input, select, textarea):focus-visible {
+  outline: 2px solid #6253eb;
+  outline-offset: 2px;
+}
+.authoring-skill-settings-more > p {
+  color: #65768f;
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+.authoring-skill-settings-origin {
+  margin-top: 15px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .modal:has(.authoring-skill-settings) > .modal-body {
+    padding: 16px;
+  }
+  .authoring-skill-settings-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .authoring-skill-settings-tools > * {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: flex-start;
+  }
+}
+.authoring-skill-settings-reuse {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e3e8f0;
+}
+.authoring-skill-settings-reuse small {
+  font-size: 12px;
+  color: #62718a;
+}

@@ -66,7 +66,7 @@ export function Modal({
     <dialog
       className="modal"
       ref={dialog}
-      aria-labelledby={titleId}
+      aria-label={title}
       onCancel={(e) => {
         e.preventDefault();
         onClose();

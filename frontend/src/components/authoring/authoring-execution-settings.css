@@ -1,0 +1,194 @@
+.authoring-execution-settings {
+  color: #24324b;
+  max-width: 1000px;
+}
+.authoring-execution-settings > header h2 {
+  font-size: 22px;
+  margin: 0 0 5px;
+}
+.authoring-execution-settings p {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 8px 0 12px;
+  max-width: 78ch;
+}
+.authoring-execution-settings label > small {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+.execution-settings-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 18px;
+  padding: 11px 14px;
+  margin: 16px 0;
+  border-left: 3px solid #6961ed;
+  background: #f0efff;
+  color: #596780;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.execution-settings-current strong {
+  color: #393380;
+  font-weight: 600;
+}
+.execution-settings-section {
+  border: 1px solid #dfe6f2;
+  background: #fff;
+  border-radius: 8px;
+  padding: 17px 20px;
+  margin-bottom: 14px;
+}
+.execution-settings-section > h3 {
+  color: #24324b;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.execution-settings-section > summary {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.execution-settings-section > summary > small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #718099;
+  margin-left: 15px;
+}
+.execution-setting-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px;
+  margin-top: 16px;
+}
+.execution-settings-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+  border: 0;
+  padding: 0;
+  margin: 13px 0;
+}
+.execution-settings-common {
+  margin-bottom: 0;
+}
+.authoring-execution-settings label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #4b5f7b;
+  font-weight: 500;
+  min-width: 0;
+}
+.authoring-execution-settings input[type="number"],
+.authoring-execution-settings select,
+.authoring-execution-settings textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d8e2ef;
+  border-radius: 6px;
+  background: #fff;
+  color: #263b58;
+  padding: 8px 10px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+.authoring-execution-settings input[type="number"],
+.authoring-execution-settings select {
+  min-height: 40px;
+}
+.authoring-execution-settings input:focus-visible,
+.authoring-execution-settings select:focus-visible,
+.authoring-execution-settings textarea:focus-visible,
+.authoring-execution-settings summary:focus-visible {
+  outline: 2px solid #7269f2;
+  outline-offset: 2px;
+}
+.authoring-execution-settings textarea {
+  line-height: 1.6;
+  resize: vertical;
+}
+.authoring-execution-settings textarea[readonly] {
+  background: #f7f9fc;
+  color: #65768f;
+}
+.authoring-execution-settings label.execution-setting-check {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.authoring-execution-settings input[type="checkbox"] {
+  accent-color: #4f46e5;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+.execution-settings-subsection {
+  border-top: 1px solid #e5ebf4;
+  margin-top: 15px;
+  padding-top: 13px;
+}
+.execution-settings-subsection > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.execution-settings-subsection > label {
+  margin-top: 13px;
+}
+.execution-settings-full {
+  grid-column: 1/-1;
+}
+.execution-settings-explanation {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #65768f;
+}
+.execution-settings-explanation summary {
+  cursor: pointer;
+}
+.execution-settings-explanation ol {
+  margin: 10px 0;
+  padding-left: 22px;
+}
+.authoring-execution-settings fieldset:disabled {
+  opacity: 0.55;
+}
+.authoring-execution-settings .button {
+  min-height: 30px;
+  font-size: 12px;
+  padding: 5px 9px;
+}
+.authoring-execution-settings .execution-settings-save-note {
+  margin: 12px 2px;
+}
+@media (max-width: 700px) {
+  .execution-setting-row,
+  .execution-settings-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .execution-settings-section {
+    padding: 16px;
+  }
+  .execution-settings-section > summary > small {
+    display: block;
+    margin-left: 17px;
+    margin-top: 3px;
+  }
+  .execution-settings-current {
+    gap: 4px 12px;
+  }
+}

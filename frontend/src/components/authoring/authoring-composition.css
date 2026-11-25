@@ -1,0 +1,197 @@
+.authoring-composition {
+  min-width: 0;
+}
+.authoring-composition .composition-group-picker {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+.authoring-composition .composition-group-picker > label {
+  flex: 1;
+  order: 1;
+  min-width: 0;
+  margin: 0;
+}
+.authoring-composition .composition-group-picker > .button {
+  order: 2;
+  flex: none;
+}
+.authoring-composition .composition-group-fields,
+.authoring-composition .composition-transition-fields,
+.authoring-composition .composition-correlation-fields,
+.authoring-composition .composition-threshold-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.authoring-composition .composition-group-fields label,
+.authoring-composition .composition-transition-fields label,
+.authoring-composition .composition-correlation-fields label,
+.authoring-composition .composition-threshold-fields label {
+  margin: 0;
+  min-width: 0;
+}
+.authoring-composition .composition-threshold-fields:empty {
+  display: none;
+}
+.authoring-composition .composition-threshold-fields:not(:empty) {
+  margin: 14px 0;
+}
+.authoring-composition .composition-notes {
+  margin: 10px 0 14px;
+  font-size: 12px;
+}
+.authoring-composition .composition-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+.authoring-composition .composition-member-picker,
+.authoring-composition .composition-selected-members {
+  min-width: 0;
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+}
+.authoring-composition .composition-member-picker legend {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.authoring-composition .composition-member-picker .authoring-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 32px;
+  margin: 4px 0;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.authoring-composition .composition-member-picker input[type="checkbox"] {
+  flex: none;
+  margin-top: 4px;
+}
+.authoring-composition .composition-selected-members h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.authoring-composition .composition-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.authoring-composition .composition-steps li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+.authoring-composition .composition-steps li:last-child {
+  border-bottom: 0;
+}
+.authoring-composition .composition-step-name {
+  display: flex;
+  flex: 1 1 140px;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.authoring-composition .composition-step-number {
+  flex: none;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  text-align: center;
+  background: #edf2fb;
+  color: #425a7c;
+  font-size: 12px;
+  line-height: 22px;
+}
+.authoring-composition .composition-step-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.authoring-composition .composition-step-actions > .button {
+  display: inline-flex;
+  width: auto;
+  min-height: 32px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.authoring-composition .composition-advanced {
+  margin: 14px 0;
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fafbfe;
+}
+.authoring-composition .composition-advanced > summary {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+.authoring-composition .composition-settings-summary {
+  display: inline;
+  margin-left: 8px;
+  color: #53617e;
+  font-size: 12px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.authoring-composition .composition-advanced[open] > summary {
+  margin-bottom: 14px;
+}
+.authoring-composition .composition-transition-fields {
+  margin-bottom: 14px;
+}
+.authoring-composition .composition-transition-fields legend {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.authoring-composition .composition-dependencies {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+.authoring-composition .composition-dependencies p {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.authoring-composition input,
+.authoring-composition select {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 480px) {
+  .authoring-composition .composition-group-picker {
+    flex-wrap: wrap;
+  }
+  .authoring-composition .composition-group-picker > label {
+    flex-basis: 100%;
+  }
+  .authoring-composition .composition-settings-summary {
+    display: block;
+    margin: 6px 0 0;
+  }
+}

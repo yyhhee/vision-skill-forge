@@ -1,0 +1,39 @@
+.authoring-resource-binding {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+  color: #233750;
+}
+.authoring-resource-binding .resource-binding-intro {
+  margin: 0;
+  font-size: 13px;
+  color: #65768f;
+}
+.authoring-resource-binding > label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  font-size: 14px;
+}
+.authoring-resource-binding select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #d8e2ef;
+  border-radius: 6px;
+  color: #233750;
+  background: #fff;
+  font: inherit;
+}
+.authoring-resource-binding .resource-binding-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #65768f;
+}
+.authoring-resource-binding [role="alert"] {
+  margin: 0;
+  color: #b42332;
+  font-size: 13px;
+}

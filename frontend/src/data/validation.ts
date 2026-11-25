@@ -19,7 +19,7 @@ export function resultSources(doc: SkillDocument) {
   return [
     {
       id: doc.final.id,
-      label: `最终判定 · ${doc.final.operator === "AND" ? "全部同时满足" : "任一满足"}`,
+      label: `最终判定 · ${doc.final.operator === "AND" ? "全部同时满足" : doc.final.operator === "OR" ? "任一满足" : "组合待修正"}`,
       types: ["event_list", "boolean"],
     },
     ...doc.branches.map((b) => ({
@@ -75,6 +75,20 @@ export function validateIssues(doc: SkillDocument): ValidationIssue[] {
     ...doc.conditions.map((c) => c.id),
   ]);
   const regionIds = new Set(doc.regions.map((r) => r.id));
+  const sourceVisiting = new Set<string>(),
+    sourceDone = new Set<string>();
+  const sourceCycle = (id: string): boolean => {
+    if (sourceVisiting.has(id)) return true;
+    if (sourceDone.has(id)) return false;
+    sourceVisiting.add(id);
+    const c = doc.conditions.find((item) => item.id === id);
+    const found = c ? sourceCycle(c.source) : false;
+    sourceVisiting.delete(id);
+    sourceDone.add(id);
+    return found;
+  };
+  for (const c of doc.conditions)
+    if (sourceCycle(c.id)) add(c.id, "condition", "目标来源存在循环引用。");
   const checkTime = (
     id: string,
     kind: string,
@@ -90,6 +104,23 @@ export function validateIssues(doc: SkillDocument): ValidationIssue[] {
       "repeat",
     ].includes(time.mode);
     if (time.mode !== "immediate" && doc.mediaMode === "image") invalid = true;
+    if (
+      [
+        time.durationSeconds,
+        time.allowedGapSeconds,
+        time.windowSeconds,
+        time.fraction,
+        time.count,
+        validity?.seconds,
+      ].some((value) => value !== undefined && !Number.isFinite(value))
+    )
+      invalid = true;
+    if (
+      doc.mediaMode === "image" &&
+      validity &&
+      validity.mode !== "current_frame"
+    )
+      invalid = true;
     if (
       ["continuous", "cumulative"].includes(time.mode) &&
       !(time.durationSeconds! > 0)
@@ -230,9 +261,39 @@ export function validateIssues(doc: SkillDocument): ValidationIssue[] {
       add(c.id, "condition", `${c.label}的颜色或证据配置无效。`);
     if (c.kind === "count" && (!Number.isInteger(c.value) || c.value! < 1))
       add(c.id, "condition", "人数须为大于0的整数。");
-    if (c.time) checkTime(c.id, "time", c.label, c.time, c.validity);
+    if (
+      c.kind === "count" &&
+      ![
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "eq",
+        "ne",
+        ">",
+        ">=",
+        "<",
+        "<=",
+        "=",
+        "==",
+        "!=",
+        "≥",
+        "≤",
+      ].includes(c.comparison ?? "gte")
+    )
+      add(c.id, "condition", "数量比较方式无效。");
+    if (c.time || c.validity)
+      checkTime(
+        c.id,
+        "time",
+        c.label,
+        c.time ?? { mode: "immediate" },
+        c.validity,
+      );
   }
   for (const b of doc.branches) {
+    if (!sourceIds.has(b.source))
+      add(b.id, "branch", `${b.name}的输入来源不存在。`);
     if (
       !b.logic.members.length ||
       b.logic.members.some((id) => !doc.conditions.some((c) => c.id === id))
@@ -291,15 +352,57 @@ export function validateIssues(doc: SkillDocument): ValidationIssue[] {
       )
     )
       add(g.id, "group", `${g.name}没有可用轨迹来源。`);
-    if (g.validity?.mode === "hold" && !(g.validity.seconds! > 0))
+    if (
+      g.validity &&
+      (!["current_frame", "hold", "until_end"].includes(g.validity.mode) ||
+        (g.validity.seconds !== undefined &&
+          !Number.isFinite(g.validity.seconds)) ||
+        (g.validity.mode === "hold" && !(g.validity.seconds! > 0)))
+    )
       add(g.id, "group", `${g.name}的保持时长无效。`);
+    if (
+      doc.mediaMode === "image" &&
+      g.validity &&
+      g.validity.mode !== "current_frame"
+    )
+      add(g.id, "group", `${g.name}是图片任务，不能配置跨时间有效期。`);
+    if (
+      g.correlation &&
+      ((g.correlation.mode === "per_entity" &&
+        !sourceIds.has(g.correlation.source)) ||
+        (g.correlation.mode === "per_region" &&
+          !regionIds.has(g.correlation.source)) ||
+        !["global_scene", "per_entity", "per_track", "per_region"].includes(
+          g.correlation.mode,
+        ))
+    )
+      add(g.id, "group", `${g.name}的关联来源或方式无效。`);
+    if (
+      g.transition &&
+      (!Number.isFinite(g.transition.minGapSeconds) ||
+        !Number.isFinite(g.transition.maxGapSeconds))
+    )
+      add(g.id, "group", `${g.name}的时间间隔必须是有限数值。`);
   }
+  if (!["AND", "OR"].includes(doc.final.operator))
+    add(
+      doc.final.id,
+      "final",
+      "当前最终判定只支持全部满足或任一满足；不支持的组合不会自动改写。",
+    );
   if (
     !doc.final.members.length ||
+    new Set(doc.final.members).size !== doc.final.members.length ||
     doc.final.members.some((id) => !memberIds.has(id))
   )
     add(doc.final.id, "final", "最终判定引用的分支或编排组不存在。");
   for (const o of doc.outputs) {
+    if (
+      !["once_per_episode", "first_only", "every_match"].includes(
+        o.trigger.mode,
+      )
+    )
+      add(o.id, "output", `${o.name}的触发方式尚未注册。`);
     const source = resultSources(doc).find((s) => s.id === o.source);
     if (!source || !source.types.includes(o.resultType))
       add(

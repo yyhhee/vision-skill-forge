@@ -24,7 +24,10 @@ from .measure import (
     measure_speed,
 )
 from .media import media_image, media_video, video_sample
-from .output import output_alert, output_draw
+from .media_bound import media_video_bound
+from .temporal_v2 import temporal_qualify_strict, event_to_condition, event_union
+from .tracking_v2 import measure_heading_ratio, objects_copy, track_iou_namespaced
+from .output import output_alert, output_draw, output_draw_causal
 from .pairs import pairs_build, pairs_filter, pairs_measure
 from .pattern import (
     event_trigger,
@@ -37,7 +40,7 @@ from .pattern import (
 )
 from .perception import objects_deduplicate, rex_ground_raw
 from .preprocess import image_resize, image_tile, object_crop
-from .objects import objects_from_tracks, objects_merge, objects_relabel
+from .objects import objects_from_entities, objects_from_tracks, objects_merge, objects_relabel
 from .region import (
     direction_image_axis,
     direction_manual,
@@ -49,6 +52,9 @@ from .region import (
     regions_merge,
 )
 from .spatial import objects_filter_by_regions, spatial_associate, spatial_inside
+from .regions_exact import media_image_bound, filter_regions_exact, count_regions_exact, count_regions_with_evidence
+from .measure import measure_count_with_evidence
+from .count_evidence import evidence_from_count
 from .sets import set_anti_join, set_difference, set_partition, set_semi_join
 from .reduce import (
     reduce_all,
@@ -66,7 +72,14 @@ from .tracking import track_confirm, track_iou
 def build_default_implementations():
     return {
         "media.image@1.0": media_image,
+        "media.image_bound@1.0": media_image_bound,
+        "objects.filter_by_regions@1.1": filter_regions_exact,
+        "measure.region_count@1.1": count_regions_exact,
+        "measure.region_count@1.2": count_regions_with_evidence,
+        "measure.count@1.1": measure_count_with_evidence,
+        "evidence.from_count@1.0": evidence_from_count,
         "media.video@1.0": media_video,
+        "media.video_bound@1.0": media_video_bound,
         "video.sample@1.1": video_sample,
         "image.resize@1.1": image_resize,
         "image.tile@1.1": image_tile,
@@ -76,6 +89,7 @@ def build_default_implementations():
         "objects.filter_by_phrase@1.0": objects_filter_by_phrase,
         "objects.filter_by_label@1.0": objects_filter_by_label,
         "objects.merge@1.0": objects_merge,
+        "objects.copy@1.0": objects_copy,
         "visual.color_fraction@1.0": visual_color_fraction,
         "visual.geometry@1.0": visual_geometry,
         "region.full_frame@1.0": region_full_frame,
@@ -96,6 +110,7 @@ def build_default_implementations():
         "measure.region_speed@1.0": measure_region_speed,
         "measure.speed@1.0": measure_speed,
         "measure.heading@1.0": measure_heading,
+        "measure.heading@1.1": measure_heading_ratio,
         "measure.majority_heading@1.0": measure_majority_heading,
         "measure.lane_majority_heading@1.0": measure_lane_majority_heading,
         "logic.compare@1.0": logic_compare,
@@ -107,6 +122,7 @@ def build_default_implementations():
         "tracks.filter@1.0": tracks_filter,
         "tracks.filter_by_events@1.0": tracks_filter_by_events,
         "objects.from_tracks@1.0": objects_from_tracks,
+        "objects.from_entities@1.0": objects_from_entities,
         "objects.relabel@1.0": objects_relabel,
         "event.from_condition@1.0": event_from_condition,
         "event.relabel@1.0": event_relabel,
@@ -114,12 +130,17 @@ def build_default_implementations():
         "temporal.persist@1.0": temporal_persist,
         "temporal.join@1.0": temporal_join,
         "temporal.qualify@1.0": temporal_qualify,
+        "temporal.qualify@1.1": temporal_qualify_strict,
+        "event.to_condition@1.0": event_to_condition,
+        "event.union@1.0": event_union,
+        "track.iou@1.1": track_iou_namespaced,
         "temporal.event_duration@1.0": temporal_event_duration,
         "temporal.sequence@2.0": temporal_sequence_v2,
         "temporal.absence@1.0": temporal_absence,
         "temporal.repeat@1.0": temporal_repeat,
         "event.trigger@2.0": event_trigger,
         "output.draw@1.0": output_draw,
+        "output.draw@1.1": output_draw_causal,
         "output.alert@1.0": output_alert,
         "set.partition@1.0": set_partition,
         "set.difference@1.0": set_difference,

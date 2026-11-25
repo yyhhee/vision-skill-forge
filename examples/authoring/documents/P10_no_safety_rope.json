@@ -1,0 +1,156 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P10_no_safety_rope",
+  "version": "2026.10.29.1",
+  "document_sha256": "44daddb4ad8e2f17e4a7052ad4b9fbb00bb10e05f7c4e9815fd53a7bec1b90c1",
+  "document": {
+    "media_requirement": "image",
+    "branches": [
+      {
+        "key": "branch_height_worker_without_fall_protection",
+        "name": "高处作业未连接安全绳或安全带人员检测",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_height_worker_without_fall_protection",
+            "name": "未连接安全绳或安全带的高处作业人员",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "person"
+              ],
+              "phrases": "worker at height with no connected fall protection equipment",
+              "business_label": "未连接安全绳或安全带的高处作业人员"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      }
+    ],
+    "resources": [],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P10_no_safety_rope",
+        "display_name": "P10_no_safety_rope.jpg",
+        "media_fingerprint": "3b88c9d67986992595c9f9f7cec0ee96c7de396ad8a9d0ce52b5a01d0657cf65",
+        "collections": [],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "result_height_worker_without_fall_protection",
+        "name": "未连接安全绳或安全带的高处作业人员列表",
+        "source_ref": "condition:detect_height_worker_without_fall_protection",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 30.0,
+      "max_frames": 60,
+      "max_side": 1280,
+      "tile_enabled": false,
+      "tile_width": 640,
+      "tile_height": 640,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": true,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "高处作业未系安全绳",
+    "description": "检测高处作业人员中没有连接安全绳或安全带的人。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_3cb84d5a30e1446496e5bf6534979451",
+      "original_instruction": "检测高处作业人员中没有连接安全绳或安全带的人。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.9",
+      "registry_hash": "b68946d9fba82457f86df4b4abaf6f1bcd473c8a27ce53c27ae4a8e5c704c681",
+      "response_hash": "ac777edc6b77a0989130a096da322fda61f7b979ff2f59223ceb0bd21e4e7342",
+      "generated_document_hash": "30f346a29ce1aa3f7c788c692c470195ef335fa619947138479cfb6deb55b7d0",
+      "generated_at": "2026-10-28T15:58:31.316366+00:00"
+    },
+    "reference_example": {
+      "id": "P10_no_safety_rope",
+      "name": "高处作业未系安全绳",
+      "source_sha256": "d301e7673261715919b54de38c21eccb007495f706fac17cd20d18d739856d1b",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P10_no_safety_rope"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P10_no_safety_rope",
+      "kind": "image",
+      "file": "media/P10_no_safety_rope.jpg",
+      "sha256": "3b88c9d67986992595c9f9f7cec0ee96c7de396ad8a9d0ce52b5a01d0657cf65",
+      "name": "P10_no_safety_rope.jpg",
+      "image_metadata": {
+        "sha256": "3b88c9d67986992595c9f9f7cec0ee96c7de396ad8a9d0ce52b5a01d0657cf65",
+        "pixel_image_sha256": "f56fe5dc57ac7a50ad07b209e69d65debd8a4a3057827b13580740a73bcd1539",
+        "width": 314,
+        "height": 363
+      },
+      "video_metadata": null
+    }
+  ],
+  "known_limits": [
+    "Rex 对安全绳已连接的控制样本仍有误检。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}

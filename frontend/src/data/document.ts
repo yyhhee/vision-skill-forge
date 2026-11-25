@@ -176,7 +176,30 @@ export function applyDraft(data: WorkspaceData): WorkspaceData {
 }
 export function conditionLabel(condition: Condition): string {
   if (condition.kind === "visible_color") return condition.label;
-  if (condition.kind === "count") return `人数 ≥ ${condition.value}`;
+  if (condition.kind === "count") {
+    const name =
+      condition.label
+        .replace(/\s*(?:≥|≤|>=|<=|==|!=|>|<|=)\s*-?\d+(?:\.\d+)?\s*$/, "")
+        .trim() || "目标数量";
+    const operators: Record<string, string> = {
+      gte: "≥",
+      lte: "≤",
+      gt: ">",
+      lt: "<",
+      eq: "=",
+      ne: "≠",
+      ">=": "≥",
+      "<=": "≤",
+      "==": "=",
+      "!=": "≠",
+      ">": ">",
+      "<": "<",
+      "=": "=",
+      "≥": "≥",
+      "≤": "≤",
+    };
+    return `${name} ${operators[condition.comparison ?? ">="] ?? "（比较方式待修正）"} ${condition.value}`;
+  }
   return condition.label;
 }
 export function branchRegion(

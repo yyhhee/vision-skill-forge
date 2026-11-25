@@ -1,0 +1,204 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P01_fire_smoke",
+  "version": "2026.10.29.1",
+  "document_sha256": "a8a3621a17496972c02d2fc1206d9ce3303f92affa7507453bab9434b1d78521",
+  "document": {
+    "media_requirement": "image",
+    "branches": [
+      {
+        "key": "branch_smoke",
+        "name": "烟雾检测",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_smoke",
+            "name": "烟雾",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "smoke"
+              ],
+              "phrases": "smoke",
+              "business_label": "烟雾"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      },
+      {
+        "key": "branch_fire",
+        "name": "明火检测",
+        "media_type": "image",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_fire",
+            "name": "明火",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "fire"
+              ],
+              "phrases": "fire",
+              "business_label": "明火"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "immediate",
+          "duration_seconds": null,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "global",
+          "identity_source_ref": null
+        },
+        "validity": null
+      }
+    ],
+    "resources": [],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P01_fire_smoke",
+        "display_name": "P01_fire_smoke.jpg",
+        "media_fingerprint": "6137d6f10a0d1fb68e04b74d9d085c9141852f06f7c681338555ca62382e1e90",
+        "collections": [],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "result_smoke",
+        "name": "烟雾列表",
+        "source_ref": "condition:detect_smoke",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "result_fire",
+        "name": "明火列表",
+        "source_ref": "condition:detect_fire",
+        "result_kind": "entities",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 30.0,
+      "max_frames": 60,
+      "max_side": 1280,
+      "tile_enabled": false,
+      "tile_width": 640,
+      "tile_height": 640,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": true,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "烟火检测",
+    "description": "检测画面中的烟雾或明火。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_666c85ebcab349fd96865d583c1e92de",
+      "original_instruction": "检测画面中的烟雾或明火。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.8",
+      "registry_hash": "aa438cb6f572a40745d3b74bc615269dddc38a7ce71a4d35e59c3a0deefb59c2",
+      "response_hash": "fe2f5ebf4e5b124b2327c1b46f117dbb454779057536ea4841864db9aa23f7c7",
+      "generated_document_hash": "63984359a708a726a562a5d5e8d3ba5ffe66350c8b08d3bf2ba69aceeefaa34a",
+      "generated_at": "2026-10-28T10:27:49.865131+00:00"
+    },
+    "reference_example": {
+      "id": "P01_fire_smoke",
+      "name": "烟火检测",
+      "source_sha256": "6901230f362c1ce6a1205f0b5f763ae9e5f154bb4fe2a18a8095bffc5faceae5",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P01_fire_smoke"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P01_fire_smoke",
+      "kind": "image",
+      "file": "media/P01_fire_smoke.jpg",
+      "sha256": "6137d6f10a0d1fb68e04b74d9d085c9141852f06f7c681338555ca62382e1e90",
+      "name": "P01_fire_smoke.jpg",
+      "image_metadata": {
+        "sha256": "6137d6f10a0d1fb68e04b74d9d085c9141852f06f7c681338555ca62382e1e90",
+        "pixel_image_sha256": "3ea0126bf3fe8cdafb6891b4969ebf90fad6482f659df7d4dc627b80d70edbae",
+        "width": 316,
+        "height": 368
+      },
+      "video_metadata": null
+    }
+  ],
+  "known_limits": [
+    "Rex 对水汽与烟雾仍有混淆，需人工确认检测效果。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}

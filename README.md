@@ -1,6 +1,6 @@
 # Vision Skill Forge
 
-> **`next` development branch:** the original Gradio backend remains unchanged at the repository root. The new, independently running frontend prototype is in [`frontend/`](frontend/README.md). They are **not connected**. See [frontend checkpoint and known limitations](docs/NEXT_FRONTEND_CHECKPOINT.md). Stable original code remains on `main` and tag `checkpoint-original-20261020`.
+The `next` branch provides the React workbench and authoring API, with 13 editable examples and their reference media. See [Project acceptance](docs/PROJECT_ACCEPTANCE.md) for verified workflows and known detection limits. The original Gradio checkpoint is on `main` and `checkpoint-original-20261020`.
 
 Build inspectable, editable, and executable visual skills from one sentence.
 
@@ -12,7 +12,7 @@ Build inspectable, editable, and executable visual skills from one sentence.
 
 Vision Skill Forge is a visual-skill builder for images and videos. Describe targets, attributes, relationships, regions, counts, temporal behavior, or business events in natural language. The system turns that intent into a typed workflow that can be reviewed, edited, validated, and executed with visible evidence.
 
-The project combines LLM planning with deterministic compilation. The LLM selects from registered business capabilities and execution atoms; fixed code validates the plan, creates the runtime graph, runs visual inference, binds evidence to entities, and produces explainable results.
+The planner composes registered business capabilities into a draft. Manual editing uses the same draft format. A deterministic compiler checks references and lowers the draft to registered execution operators.
 
 ## Why Vision Skill Forge?
 
@@ -37,15 +37,11 @@ The project combines LLM planning with deterministic compilation. The LLM select
 ## How it works
 
 ```text
-Natural-language request
+Natural language / blank canvas / saved example
         ↓
-Canonical Semantic IR
+Editable skill draft → saved scene and source media
         ↓
-Business capabilities + execution atoms
-        ↓
-Deterministic typed compiler
-        ↓
-Editable SkillPackage
+Deterministic compilation → typed execution plan
         ↓
 Visual inference → evidence binding → logic/events
         ↓
@@ -67,37 +63,33 @@ Detect bridge defects: exposed reinforcement, cracks, corrosion, seepage, and co
 
 ## Quick start
 
-### Prerequisites
-
-- Python environment with the dependencies from `requirements.txt`
-- Planner API settings configured in `.env`; see `.env.example`
-- Rex-Omni OpenAI-compatible service available at `http://127.0.0.1:8000/v1`
-- Original local media (`imgs/` and `data/acceptance_media/`) for the current preset defaults and media-dependent tests. These directories are not included in Git; the bundled `data/demo_media/` alone does not cover all current defaults.
-
-Never commit real API keys. Keep them only in the local `.env` file.
-
-### Install and run
+Use Python and Node.js with npm. Start the API from the repository root:
 
 ```powershell
-git clone https://github.com/yyhhee/vision-skill-forge.git
+git clone --branch next https://github.com/yyhhee/vision-skill-forge.git
 cd vision-skill-forge
-conda env create -f environment.yml
-conda activate vision-skill
-pip install -r requirements.txt
-$env:VISION_SKILL_PORT = "6131"
-python app_v2.py
+python -m pip install -r requirements-api.txt
+$env:VSF_VISION_URL = "http://127.0.0.1:8000/v1"
+$env:VSF_VISION_MODEL = "rex-omni-awq"
+python -m uvicorn backend.app:create_app --factory --host 127.0.0.1 --port 6176
 ```
 
-Open [http://127.0.0.1:6131](http://127.0.0.1:6131).
-If the `vision-skill` environment already exists, skip its creation. The explicit port above selects 6131; without `VISION_SKILL_PORT`, `app_v2.py` defaults to 6122.
-Restore the required local media before starting the preset catalog. A code-only clone can fail during default-media seeding (for example, the missing P01 image); this checkpoint is not a self-contained installer. See the checkpoint notes for the verified scope.
+In a second terminal, from the repository root:
+
+```powershell
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 6175 --strictPort
+```
+
+Open [the workbench](http://127.0.0.1:6175/skills). Manual editing and example reuse work without model credentials. To generate a draft from a sentence, set `VSF_PLANNER_URL`, `VSF_PLANNER_MODEL` and `VSF_PLANNER_API_KEY` in the API process environment. Real image and video validation require the configured Rex service. Supply `VSF_VISION_API_KEY` only if that service requires authentication. Keep credentials local. Saved drafts and run records default to `data/authoring/`, or set `VSF_AUTHORING_DATA` to use a separate directory.
 
 ## Workflow in the UI
 
-1. Describe the visual task in one sentence or select a preset skill.
-2. Review the generated semantic intent and editable conditions.
+1. Start on a blank canvas, describe the task in a sentence, or open a saved example.
+2. Edit the targets, conditions, branches, and outputs on the canvas.
 3. Add only the scene resources the task needs, such as regions or direction references.
-4. Validate and generate the current runnable version.
+4. Save the skill and check its configuration.
 5. Run it on an image or video and inspect the evidence and result.
 
 ## Preset demonstrations
@@ -118,13 +110,16 @@ Restore the required local media before starting the preset catalog. A code-only
 | P12 | Person fall detection |
 | P13 | Bridge damage |
 
-Preset packages are stored in `presets_v2/`. They demonstrate the same registered capabilities and runtime used by naturally generated skills.
+The workbench loads full editable examples and media from `examples/authoring/`. `presets_v2/` retains the original reference packages.
 
 ## Repository layout
 
 ```text
 vision-skill-forge/
-├── app_v2.py          # Gradio application
+├── backend/           # Authoring API, saved skills, and validation runs
+├── frontend/          # React workbench and browser tests
+├── examples/authoring/ # Saved examples and their reference media
+├── app_v2.py          # Original Gradio entry point
 ├── clients/           # Planner and Rex clients
 ├── core/              # Semantic IR, compiler, editor, validation, and runtime
 ├── operators/         # Registered typed execution operators
@@ -138,17 +133,19 @@ vision-skill-forge/
 ## Testing and reproduction
 
 ```powershell
-python -m pytest -q
-python -m scripts.run_v2_semantic_acceptance
-python -m scripts.run_historical_v2_acceptance
+python -m pytest tests -q
+cd frontend
+npm test
+npm run typecheck
+npm run build
 ```
 
 Execution results must come from actual runs. Expected outputs must never be presented as successful runtime results.
-The acceptance commands call real model services and require their configured credentials and test media; they are separate from the deterministic test suite. Historical acceptance records do not certify changed presets or a new checkout automatically. Video sampling and optional tiling can create multiple inference requests; multi-category batching does not mean one request for an entire video.
+Real-model acceptance is recorded separately in the project report. Compatible categories share each inference request. A video submits requests for its sampled frames, and enabling tiling adds requests for the selected tiles.
 
 ## Checkpoints and restoration
 
-See [Version history and restoration](docs/VERSION_HISTORY.md) for the human-readable checkpoint record and safe restoration instructions. The separately developed frontend prototype is not included in this original Gradio application checkpoint.
+The `next` branch contains the connected workbench. See [Version history and restoration](docs/VERSION_HISTORY.md) for the original Gradio checkpoint and safe restoration instructions.
 
 ## Design principles
 
@@ -168,4 +165,4 @@ See [Version history and restoration](docs/VERSION_HISTORY.md) for the human-rea
 
 ## Project status
 
-Vision Skill Forge is under active development. The repository currently provides the V2 application, typed workflow runtime, editable skill review, image and video execution, and P01–P13 demonstrations.
+The workbench supports file-based image and video validation. Camera ingestion and deployment management are planned. See the [acceptance report](docs/PROJECT_ACCEPTANCE.md) for current limitations.

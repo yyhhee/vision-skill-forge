@@ -1,0 +1,246 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P06_highway_person_dwell",
+  "version": "2026.10.29.1",
+  "document_sha256": "6c678f6324c9437fdab9e96a94ec4be9c15a8e3295fb81db622dda7caf2bbd31",
+  "document": {
+    "media_requirement": "video",
+    "branches": [
+      {
+        "key": "branch_person_lane_dwell",
+        "name": "车道区域持续逗留人员",
+        "media_type": "video",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_person",
+            "name": "人员",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "person"
+              ]
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "lane_membership",
+            "name": "位于车道区域内",
+            "operator": "ATOM",
+            "capability_id": "spatial.membership",
+            "parameters": {
+              "source": "condition:detect_person",
+              "scope": "resource:lane_region",
+              "membership": "center",
+              "inside": true
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "track_person",
+            "name": "人员轨迹",
+            "operator": "ATOM",
+            "capability_id": "motion.track",
+            "parameters": {
+              "source": "condition:lane_membership"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "continuous",
+          "duration_seconds": 1.0,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "track",
+          "identity_source_ref": "condition:track_person"
+        },
+        "validity": null
+      }
+    ],
+    "resources": [
+      {
+        "key": "lane_region",
+        "name": "车道区域",
+        "resource_type": "region",
+        "semantic_role": "手工标注车道区域",
+        "media_types": [
+          "video"
+        ],
+        "minimum_items": 1,
+        "paired_region_key": null
+      }
+    ],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P06_highway_person_dwell",
+        "display_name": "P06_positive.mp4",
+        "media_fingerprint": "d407c40351e3be65ceca4cd585624fa70801ed40e4b16a6d06af2d31dfec192c",
+        "collections": [
+          {
+            "requirement_id": "lane_region",
+            "items": [
+              {
+                "resource_id": "roi_P06_highway_person_dwell_1",
+                "resource_type": "region",
+                "display_name": "车道区域 1",
+                "semantic_role": "手工标注车道区域",
+                "geometry": {
+                  "coordinate_space": "normalized",
+                  "source_width": 960,
+                  "source_height": 720,
+                  "points": [
+                    [
+                      0.18,
+                      0.16
+                    ],
+                    [
+                      0.69,
+                      0.13
+                    ],
+                    [
+                      0.78,
+                      0.99
+                    ],
+                    [
+                      0.18,
+                      0.99
+                    ]
+                  ]
+                },
+                "paired_resource_id": null,
+                "legacy_metadata": {}
+              }
+            ],
+            "completed": true
+          }
+        ],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "result_lane_dwell_events",
+        "name": "车道区域持续逗留人员事件",
+        "source_ref": "branch:branch_person_lane_dwell",
+        "result_kind": "events",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 30.0,
+      "max_frames": 60,
+      "max_side": 1280,
+      "tile_enabled": false,
+      "tile_width": 640,
+      "tile_height": 640,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": true,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "车道人员逗留",
+    "description": "检测在手工标注车道区域内持续逗留1秒的人员。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_508c77371ea3454ead429f1b3cdb498d",
+      "original_instruction": "检测在手工标注车道区域内持续逗留1秒的人员。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.9",
+      "registry_hash": "aa438cb6f572a40745d3b74bc615269dddc38a7ce71a4d35e59c3a0deefb59c2",
+      "response_hash": "fcbe59fbfe5ba749807f80ecbe0458a82cb36c1ac3b629af55219027b3945259",
+      "generated_document_hash": "33073afe22fd3529a24654bb3bcf2a03f78a70e9dd9905aa571173acffff08da",
+      "generated_at": "2026-10-28T15:34:50.027373+00:00"
+    },
+    "reference_example": {
+      "id": "P06_highway_person_dwell",
+      "name": "车道人员逗留",
+      "source_sha256": "8dbe834e11105422b62e23645a0f77cbcbd2545767bcf6083ddbb52bff3d58e8",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P06_highway_person_dwell"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P06_highway_person_dwell",
+      "kind": "video",
+      "file": "media/P06_highway_person_dwell.mp4",
+      "sha256": "c2a75fa95ad8076f2be62b19f8e78a327102e3b002b64768da7f486f109f51bc",
+      "name": "P06_positive.png",
+      "image_metadata": {
+        "sha256": "d407c40351e3be65ceca4cd585624fa70801ed40e4b16a6d06af2d31dfec192c",
+        "pixel_image_sha256": "f42a78e8710cc463fcb922f007d2c3e623d56eff24f7398520f5e862a43f5b7b",
+        "width": 960,
+        "height": 720
+      },
+      "video_metadata": {
+        "sha256": "c2a75fa95ad8076f2be62b19f8e78a327102e3b002b64768da7f486f109f51bc",
+        "width": 960,
+        "height": 720,
+        "fps": 2.0,
+        "frame_count": 23,
+        "duration": 11.5,
+        "bytes": 306048,
+        "preview_frame_index": 0
+      }
+    }
+  ],
+  "known_limits": [
+    "测试视频含派生素材；计时可执行不代表现场检测准确性已通过。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}

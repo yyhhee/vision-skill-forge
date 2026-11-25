@@ -187,7 +187,7 @@ function BusinessCard({ data }: NodeProps<BusinessNode>) {
           <strong>
             {document.final.operator === "AND"
               ? "全部同时满足"
-              : "任一分支满足"}
+              : document.final.operator === "OR" ? "任一分支满足" : "最终组合待修正"}
           </strong>
           <small>{document.final.operator}</small>
         </div>

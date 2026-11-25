@@ -103,12 +103,21 @@ def _normalize_llm_parameter(
         "source_select",
         "scene_resource_select",
         "direction_resource_select",
-    } and isinstance(value, list):
-        if len(value) != 1:
-            raise BusinessDraftError(f"{parameter.label}只能引用一个来源。")
-        value = value[0]
+    }:
+        if parameter.editor == "source_select" and isinstance(parameter.default, list):
+            # Cardinality belongs to the registered parameter contract. A
+            # multi-source selector stays a list even with zero/one members;
+            # it must never inherit the single-source unwrapping below.
+            values = value if isinstance(value, list) else [value]
+            if any(not isinstance(item, str) or not item.strip() for item in values):
+                raise BusinessDraftError(f"{parameter.label}必须是非空来源名称组成的列表。")
+            value = list(values)
+        elif isinstance(value, list):
+            if len(value) != 1:
+                raise BusinessDraftError(f"{parameter.label}只能引用一个来源。")
+            value = value[0]
     aliases = _DRAFT_PARAMETER_ALIASES.get(parameter.parameter_id, {})
-    if aliases and value in aliases:
+    if aliases and isinstance(value, (str, int, float, bool)) and value in aliases:
         value = aliases[value]
     if parameter.editor == "percentage":
         try:

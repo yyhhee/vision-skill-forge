@@ -166,6 +166,11 @@ def measure_count(inputs, params, services, node_id):
     if not isinstance(entities, ObjectSet):
         raise ValueError("frame count requires ObjectSet")
     grouped = {}
+    if "frames" in inputs:
+        labels = params.get("labels", []) if group_by == "label" else ["global"]
+        for frame in inputs["frames"].items:
+            for label in labels:
+                grouped[(frame.frame_index, frame.timestamp, label)] = 0
     for item in entities.items:
         label = item.label if group_by == "label" else "global"
         grouped.setdefault((item.frame_index, item.timestamp, label), 0)
@@ -174,6 +179,22 @@ def measure_count(inputs, params, services, node_id):
         TimedValue(label, timestamp, count, frame_index)
         for (frame_index, timestamp, label), count in sorted(grouped.items())
     ])
+
+
+def measure_count_with_evidence(inputs, params, services, node_id):
+    """Versioned frame counts retain exact members, including empty samples."""
+    if params.get("scope", "frame") != "frame":
+        raise ValueError("evidence-preserving count requires frame scope")
+    result = measure_count(inputs, params, services, node_id)
+    objects = inputs.get("entities", inputs.get("objects")).items
+    by_label = params.get("group_by", "none") == "label"
+    for sample in result.items:
+        sample.metadata.update(
+            count_source=node_id,
+            object_ids=[item.id for item in objects if item.frame_index == sample.frame_index
+                        and item.timestamp == sample.timestamp and (not by_label or item.label == sample.key)],
+        )
+    return result
 
 
 def measure_region_count(inputs, params, services, node_id):

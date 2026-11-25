@@ -1,0 +1,468 @@
+/* The approved04 workbench shell, backed by one real AuthoringDraft. */
+body:has(.linked-authoring-shell) {
+  min-width: 0;
+}
+.linked-authoring-shell .authoring-action-short {
+  display: none;
+}
+.linked-authoring-shell .breadcrumb {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.linked-authoring-shell .breadcrumb > span {
+  flex: none;
+}
+.linked-authoring-shell .breadcrumb > strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.linked-authoring-shell .topbar-actions,
+.linked-authoring-shell .revision-pill {
+  flex-shrink: 0;
+}
+.linked-authoring-workspace
+  .authoring-scenes--compact
+  .authoring-scene-toolbar {
+  min-height: 66px;
+}
+.linked-authoring-workspace
+  .authoring-scenes--compact
+  .authoring-scene-toolbar
+  h2 {
+  flex: none;
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.6px;
+}
+.linked-authoring-workspace .authoring-scenes--compact .authoring-scene-upload {
+  flex-direction: row;
+  margin: 0;
+  min-height: 36px;
+  height: 36px;
+}
+.linked-authoring-workspace
+  .authoring-scenes--compact
+  .authoring-scene-upload
+  input {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.linked-authoring-shell .topbar-actions {
+  gap: 8px;
+}
+.linked-authoring-shell .topbar-actions .button {
+  min-height: 40px;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+.linked-authoring-shell .revision-pill {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+.linked-authoring-workspace {
+  padding: 12px 14px 16px 12px;
+  background: #f5f9fe;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.linked-authoring-workspace > .workflow-steps {
+  order: 0;
+}
+.linked-authoring-workspace > .linked-taskbar {
+  order: 1;
+}
+.linked-authoring-workspace > .authoring-columns {
+  order: 2;
+  flex: none;
+}
+.linked-authoring-workspace > .authoring-message {
+  order: 1;
+}
+.linked-authoring-workspace > [role="status"] {
+  order: 1;
+}
+.linked-authoring-workspace > .linked-document-tools {
+  order: 5;
+}
+.linked-authoring-workspace > .workflow-steps {
+  margin-bottom: 0;
+}
+.linked-authoring-workspace .instruction-bar strong {
+  display: inline;
+}
+.linked-authoring-workspace .instruction-bar {
+  margin-bottom: 10px;
+}
+.linked-authoring-workspace .instruction-edit {
+  flex: 1;
+  min-width: 0;
+}
+.linked-taskbar .instruction-edit strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.linked-taskbar .linked-task-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.linked-taskbar .linked-task-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #17284a;
+}
+.linked-taskbar .instruction-edit strong {
+  font-size: 12px;
+  font-weight: 400;
+  color: #65758b;
+}
+.linked-taskbar .linked-save-state {
+  flex: none;
+  display: grid;
+  gap: 3px;
+  color: #15765f;
+  font-size: 12px;
+}
+.linked-taskbar .linked-save-state small {
+  color: #738198;
+  font-size: 11px;
+}
+.linked-taskbar .view-switch .button span {
+  display: inline;
+}
+.linked-taskbar .view-switch .button {
+  width: auto;
+  flex: 0 0 auto;
+}
+.linked-taskbar .view-switch {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.linked-taskbar .instruction-edit svg {
+  flex-shrink: 0;
+}
+.linked-document-tools {
+  position: relative;
+  font-size: 12px;
+}
+.linked-document-tools > summary {
+  color: #53617e;
+  width: fit-content;
+}
+.linked-document-tools .authoring-actions {
+  padding: 10px 0;
+}
+.linked-authoring-workspace > [role="status"] {
+  font-size: 12px;
+  margin: 0;
+  min-height: 20px;
+}
+.linked-authoring-workspace .authoring-columns {
+  display: block;
+  margin-top: 2px;
+  min-height: 0;
+}
+.linked-authoring-workspace .authoring-editor {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+.linked-authoring-workspace .authoring-editor > fieldset {
+  order: 2;
+  flex: none;
+  min-width: 0;
+}
+.linked-authoring-workspace .authoring-editor > .authoring-actions {
+  order: 3;
+  margin: 10px 0 0;
+}
+.linked-authoring-workspace .authoring-editor > nav {
+  order: 0;
+}
+.linked-authoring-workspace .authoring-editor > .linked-settings-fields {
+  order: 3;
+}
+.linked-authoring-workspace .linked-settings-fields {
+  position: fixed;
+  top: 78px;
+  right: 16px;
+  bottom: 64px;
+  width: min(510px, calc(100vw - 32px));
+  z-index: 16;
+  overflow: auto;
+  padding: 18px;
+  box-shadow: 0 8px 40px #111b3d26;
+}
+.linked-settings-fields {
+  background: #fff;
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.linked-settings-operations {
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid #e0e6f0;
+  border-radius: 8px;
+}
+.linked-settings-operations summary {
+  cursor: pointer;
+  color: #405475;
+  font-weight: 600;
+}
+.linked-settings-operations .authoring-actions {
+  margin-top: 12px;
+  gap: 8px;
+}
+.linked-authoring-workspace .authoring-editor > .authoring-actions {
+  gap: 8px;
+}
+.linked-authoring-workspace .authoring-editor > .authoring-actions .button,
+.linked-authoring-workspace .authoring-tabs .button {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 5px 10px;
+}
+.linked-authoring-workspace .authoring-tabs {
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 8px;
+  border: 1px solid #e0e6f0;
+  border-radius: 8px;
+  background: #fff;
+  flex-wrap: wrap;
+}
+.linked-real-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+.linked-real-panels > .panel {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.linked-real-panels .panel-header {
+  min-height: 58px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.linked-real-panels .panel-header h2 {
+  font-size: 24px;
+  line-height: 32px;
+  margin: 0;
+  letter-spacing: -0.6px;
+}
+.linked-real-panels .panel-header small {
+  font-size: 12px;
+  margin-left: auto;
+}
+.linked-real-panels.view-canvas,
+.linked-real-panels.view-scene,
+.linked-real-panels.view-scene-edit {
+  grid-template-columns: minmax(0, 1fr);
+}
+.linked-canvas-panel {
+  min-height: 670px;
+}
+.linked-scene-panel {
+  min-height: 670px;
+}
+.linked-real-panels.no-scene-input .linked-scene-panel {
+  min-height: 0;
+  align-self: start;
+}
+.authoring-scenes--empty .authoring-scene-stage {
+  min-height: 0;
+}
+.authoring-scenes--empty .authoring-scene-empty {
+  padding: 14px 18px;
+  max-width: none;
+  gap: 6px;
+}
+.authoring-scenes--empty .authoring-scene-empty > svg,
+.authoring-scenes--empty .authoring-scene-empty > p,
+.authoring-scenes--empty .authoring-scene-empty > small,
+.authoring-scenes--empty .authoring-scene-resource-bar {
+  display: none;
+}
+.authoring-scenes--empty .authoring-scene-empty strong {
+  font-size: 12px;
+  font-weight: 400;
+}
+.linked-authoring-workspace .linked-inspector {
+  position: fixed;
+  top: 78px;
+  right: 16px;
+  bottom: 64px;
+  width: min(450px, calc(100vw - 32px));
+  z-index: 15;
+  overflow: auto;
+  padding: 18px;
+  box-shadow: 0 8px 40px #111b3d26;
+  border-color: #cbd5f1;
+}
+.linked-inspector-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dce3ee;
+  margin-bottom: 16px;
+}
+.linked-inspector-header h2 {
+  flex: 1;
+  margin: 0;
+}
+.linked-inspector-header .button {
+  min-height: 32px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.linked-authoring-workspace [hidden] {
+  display: none !important;
+}
+.linked-page-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 1200px) {
+  .linked-authoring-shell .revision-pill {
+    display: none;
+  }
+  .linked-authoring-shell .topbar-actions .button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .linked-taskbar .view-switch .button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .linked-real-panels {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 950px) {
+  .linked-real-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .linked-authoring-workspace > .linked-taskbar {
+    height: auto;
+    min-height: 60px;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 7px 10px;
+    padding: 8px 10px;
+  }
+  .linked-taskbar .instruction-edit {
+    flex-basis: 100%;
+    line-height: 1.4;
+  }
+  .linked-taskbar .linked-task-name {
+    overflow-wrap: anywhere;
+  }
+  .linked-taskbar .view-switch {
+    align-self: center;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .linked-scene-panel {
+    min-height: 440px;
+  }
+  .linked-real-panels.no-scene-input.view-linked {
+    display: flex;
+    flex-direction: column;
+  }
+  .linked-real-panels.no-scene-input.view-linked .linked-canvas-panel {
+    order: 0;
+  }
+  .linked-real-panels.no-scene-input.view-linked .linked-scene-panel {
+    order: 1;
+    width: 100%;
+  }
+  .linked-authoring-workspace {
+    padding: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .linked-taskbar .view-switch {
+    margin-left: 0;
+  }
+  .linked-authoring-shell .authoring-action-wide {
+    display: none;
+  }
+  .linked-authoring-shell .authoring-action-short {
+    display: inline;
+  }
+  .linked-authoring-shell .topbar-actions .button svg {
+    display: none;
+  }
+  .linked-authoring-workspace > .workflow-steps {
+    padding-left: 0;
+    gap: 14px;
+  }
+  .linked-authoring-workspace .workflow-steps button {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .linked-authoring-workspace .workflow-steps > div {
+    gap: 8px;
+  }
+  .linked-real-panels .panel-header {
+    padding: 10px;
+  }
+  .linked-real-panels .panel-header h2 {
+    font-size: 20px;
+  }
+  .linked-real-panels .panel-header small {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .linked-authoring-shell .brand-name {
+    display: none;
+  }
+  .linked-authoring-shell .topbar-actions {
+    margin-left: 0;
+    flex: 1;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+  .linked-authoring-shell .topbar-actions .button {
+    padding: 6px 9px;
+  }
+  .linked-authoring-workspace > .workflow-steps,
+  .linked-authoring-workspace .workflow-steps > div {
+    gap: 4px;
+  }
+  .linked-authoring-workspace .workflow-steps .step-number {
+    display: none;
+  }
+  .linked-authoring-workspace .workflow-steps button {
+    white-space: nowrap;
+    padding: 6px 0;
+  }
+  .linked-authoring-workspace .workflow-steps > div > svg {
+    width: 12px;
+  }
+}

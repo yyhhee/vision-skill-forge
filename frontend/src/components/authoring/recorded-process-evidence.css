@@ -1,0 +1,65 @@
+.recorded-run-results {
+  min-width: 0;
+}
+.recorded-result-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+.recorded-result-views .button[aria-pressed="true"] {
+  color: #5146ed;
+  background: #eeecff;
+  border-color: #c5bfff;
+}
+.recorded-process-note {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.recorded-process-picker {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+  font-size: 13px;
+  color: #465a77;
+}
+.recorded-process-picker select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #dce5f2;
+  border-radius: 6px;
+  background: white;
+  color: #172541;
+  font: inherit;
+}
+.recorded-process-evidence article {
+  min-width: 0;
+  padding-top: 3px;
+}
+.recorded-process-evidence article > details {
+  margin-top: 14px;
+}
+.recorded-process-evidence pre {
+  max-height: 320px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 6px;
+  background: #f7f9fc;
+  font-size: 12px;
+}
+.recorded-process-media video,
+.recorded-process-media img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  background: #101828;
+  border-radius: 7px;
+  margin: 10px 0;
+}
+.recorded-process-evidence p {
+  overflow-wrap: anywhere;
+}

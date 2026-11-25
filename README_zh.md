@@ -1,6 +1,6 @@
 # Vision Skill Forge — 视觉技能铸造厂
 
-> **`next` 开发分支**：原版 Gradio 后端保留在根目录；新前端原型位于 [`frontend/`](frontend/README.md)，独立运行，**尚未与后端连接**。见[前端回退点与已知限制](docs/NEXT_FRONTEND_CHECKPOINT.md)。稳定原版仍在 `main` 和标签 `checkpoint-original-20261020`，不能将合仓误认为完成集成或正式发布。
+`next` 分支提供 React 工作台、编排 API 和 13 个可编辑的案例及配套素材。已验证的流程和识别效果限制见[项目验收](docs/PROJECT_ACCEPTANCE.md)。原版 Gradio 可从 `main` 或 `checkpoint-original-20261020` 恢复。
 
 用一句自然语言，生成可审核、可编辑、可运行的视觉技能。
 
@@ -12,7 +12,7 @@
 
 Vision Skill Forge 是一个面向图片和视频的视觉技能构建器。用户只需描述要识别的目标、属性、关系、区域、数量、时序行为或业务事件，系统就会把自然语言意图转换为可审核、可编辑、可校验、可执行的类型化工作流，并输出带可视化证据的结果。
 
-项目采用“大模型编排 + 确定性编译”的方式：大模型只从已注册的业务能力与执行原子中选择和组合；固定代码负责校验方案、生成运行图、执行视觉推理、绑定实体证据并形成可解释的业务结果。
+大模型组合已注册的业务能力，形成可人工审核的技能草稿。手工编辑采用同一草稿格式。确定性编译器校验配置和引用，再将草稿转换为由已注册算子执行的运行图。
 
 ## 为什么需要 Vision Skill Forge？
 
@@ -37,15 +37,11 @@ Vision Skill Forge 是一个面向图片和视频的视觉技能构建器。用�
 ## 工作原理
 
 ```text
-一句自然语言需求
+一句话描述／空白画布／已有案例
         ↓
-规范化语义 IR
+可编辑的技能草稿 → 已保存的场景和素材
         ↓
-业务能力 + 执行原子
-        ↓
-确定性类型编译器
-        ↓
-可编辑 SkillPackage
+确定性编译 → 类型化执行计划
         ↓
 视觉推理 → 证据归属 → 逻辑与事件
         ↓
@@ -65,37 +61,33 @@ Vision Skill Forge 是一个面向图片和视频的视觉技能构建器。用�
 
 ## 快速启动
 
-### 前置条件
-
-- 已安装 `requirements.txt` 中依赖的 Python 环境
-- 已在 `.env` 中配置 Planner API，可参考 `.env.example`
-- Rex-Omni OpenAI-compatible 服务可通过 `http://127.0.0.1:8000/v1` 访问
-- 当前预置默认素材及媒体相关测试还需要原本地 `imgs/`、`data/acceptance_media/`；这两个目录未入 Git，已入库的 `data/demo_media/` 不能覆盖全部当前默认素材。
-
-真实 API 密钥只应保存在本地 `.env` 中，不要提交到仓库。
-
-### 安装与运行
+准备 Python 和带 npm 的 Node.js，在仓库根目录启动 API。
 
 ```powershell
-git clone https://github.com/yyhhee/vision-skill-forge.git
+git clone --branch next https://github.com/yyhhee/vision-skill-forge.git
 cd vision-skill-forge
-conda env create -f environment.yml
-conda activate vision-skill
-pip install -r requirements.txt
-$env:VISION_SKILL_PORT = "6131"
-python app_v2.py
+python -m pip install -r requirements-api.txt
+$env:VSF_VISION_URL = "http://127.0.0.1:8000/v1"
+$env:VSF_VISION_MODEL = "rex-omni-awq"
+python -m uvicorn backend.app:create_app --factory --host 127.0.0.1 --port 6176
 ```
 
-浏览器访问 [http://127.0.0.1:6131](http://127.0.0.1:6131)。
-已有 `vision-skill` 环境时，跳过创建环境一步。上面的环境变量显式选择 6131；不设置 `VISION_SKILL_PORT` 时，`app_v2.py` 默认使用 6122。
-启动前需恢复上述本地媒体。仅克隆代码时，可能在初始化默认素材目录时失败（如缺少 P01 图片）；本回退点不是自带全部素材的一键安装包，具体验证范围见版本记录。
+另开一个终端，从仓库根目录启动工作台。
+
+```powershell
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 6175 --strictPort
+```
+
+打开[视觉技能工作台](http://127.0.0.1:6175/skills)。手工编辑和案例复用可在未配置模型时使用。一句话生成需要在 API 进程设置 `VSF_PLANNER_URL`、`VSF_PLANNER_MODEL`、`VSF_PLANNER_API_KEY`。真实图片和视频验证需要已连接的 Rex 服务，服务要求认证时再设 `VSF_VISION_API_KEY`。凭证保存在本地。草稿和运行记录默认存放在 `data/authoring/`，可设置 `VSF_AUTHORING_DATA` 改用独立目录。
 
 ## 界面使用流程
 
-1. 用一句自然语言描述视觉任务，或选择一个预置演示技能。
-2. 审核生成的语义意图和可编辑条件。
+1. 从空白画布、一句话描述或已有案例开始。
+2. 在画布上编辑识别目标、条件、分支和输出。
 3. 仅在任务需要时补充区域、方向参考等场景资源。
-4. 校验并生成当前可运行版本。
+4. 保存技能并检查当前配置。
 5. 在图片或视频上运行，查看证据和业务结果。
 
 ## 预置演示技能
@@ -116,13 +108,16 @@ python app_v2.py
 | P12 | 人员摔倒 |
 | P13 | 桥梁病害 |
 
-预置技能包位于 `presets_v2/`。这些示例与自然语言生成技能共用同一套已注册能力和运行时。
+工作台从 `examples/authoring/` 载入可编辑案例及配套素材。`presets_v2/` 保留原版参考技能包。
 
 ## 仓库结构
 
 ```text
 vision-skill-forge/
-├── app_v2.py          # Gradio 应用入口
+├── backend/           # 编排 API、技能保存与媒体验证
+├── frontend/          # React 工作台与浏览器测试
+├── examples/authoring/ # 可编辑案例及配套素材
+├── app_v2.py          # 原版 Gradio 入口
 ├── clients/           # Planner 与 Rex 客户端
 ├── core/              # 语义 IR、编译、编辑、校验与运行时
 ├── operators/         # 已注册的类型化执行算子
@@ -136,17 +131,19 @@ vision-skill-forge/
 ## 测试与复验
 
 ```powershell
-python -m pytest -q
-python -m scripts.run_v2_semantic_acceptance
-python -m scripts.run_historical_v2_acceptance
+python -m pytest tests -q
+cd frontend
+npm test
+npm run typecheck
+npm run build
 ```
 
 测试结果必须来自真实执行，禁止使用预期结果冒充已通过的运行结果。
-两条验收命令需要配置真实模型服务、密钥和测试媒体，与确定性测试分开运行。历史验收记录不能自动证明改动后的预置或新版本已通过。视频抽帧和可选切片可能产生多次推理；单次多类别不代表整段视频只调用一次模型。
+真实模型测试单独记录在项目验收报告。兼容类别会合并到同一次推理请求。视频按采样帧发起请求，开启切片会增加切片请求。
 
 ## 版本记录与恢复
 
-查看[版本记录与恢复说明](docs/VERSION_HISTORY.md)，了解本次回退点、验证范围和安全恢复方式。另行开发的新前端原型不包含在本次原版 Gradio 项目回退点中。
+`next` 包含已接通 API 的工作台。原版 Gradio 回退点和安全恢复方式见[版本记录与恢复说明](docs/VERSION_HISTORY.md)。
 
 ## 设计原则
 
@@ -160,4 +157,4 @@ python -m scripts.run_historical_v2_acceptance
 
 ## 项目状态
 
-Vision Skill Forge 正在持续开发。目前仓库已包含 V2 应用、类型化工作流运行时、可编辑技能审核、图片与视频执行能力，以及 P01–P13 预置演示技能。
+工作台支持图片和文件视频验证。摄像头接入及部署管理仍在规划，当前限制见[项目验收](docs/PROJECT_ACCEPTANCE.md)。

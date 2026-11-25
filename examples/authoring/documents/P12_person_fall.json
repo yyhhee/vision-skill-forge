@@ -1,0 +1,272 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P12_person_fall",
+  "version": "2026.10.29.1",
+  "document_sha256": "1d2d895e1b3f68a7e652ac447ac93ce0bf0943cb39399630df7cdc59c2778f86",
+  "document": {
+    "media_requirement": "video",
+    "branches": [
+      {
+        "key": "branch_fallen_person",
+        "name": "摔倒或躺地人员持续检测",
+        "media_type": "video",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_fallen_person",
+            "name": "摔倒在地面的人员姿态",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "fallen_person"
+              ],
+              "phrases": "person fallen on the ground",
+              "business_label": "摔倒人员"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "detect_lying_person",
+            "name": "躺在地面的人员姿态",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "lying_person"
+              ],
+              "phrases": "person lying on the ground",
+              "business_label": "躺在地面上的人员"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "detect_base_person",
+            "name": "基础人员",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "person"
+              ],
+              "business_label": "人员"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "bind_fallen_person",
+            "name": "摔倒证据归属基础人员",
+            "operator": "ATOM",
+            "capability_id": "subject.same_attributes",
+            "parameters": {
+              "subject": "condition:detect_base_person",
+              "attributes": [
+                "condition:detect_fallen_person"
+              ]
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "bind_lying_person",
+            "name": "躺地证据归属基础人员",
+            "operator": "ATOM",
+            "capability_id": "subject.same_attributes",
+            "parameters": {
+              "subject": "condition:detect_base_person",
+              "attributes": [
+                "condition:detect_lying_person"
+              ]
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "merge_fallen_lying",
+            "name": "合并摔倒或躺地人员",
+            "operator": "ATOM",
+            "capability_id": "target.merge",
+            "parameters": {
+              "sources": [
+                "condition:bind_fallen_person",
+                "condition:bind_lying_person"
+              ]
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "track_fallen_lying",
+            "name": "确认持续摔倒或躺地人员轨迹",
+            "operator": "ATOM",
+            "capability_id": "motion.track",
+            "parameters": {
+              "source": "condition:merge_fallen_lying"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "continuous",
+          "duration_seconds": 1.0,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "track",
+          "identity_source_ref": "condition:track_fallen_lying"
+        },
+        "validity": null
+      }
+    ],
+    "resources": [],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P12_person_fall",
+        "display_name": "P12.mp4",
+        "media_fingerprint": "ffd9c60971fd245af2e82fff0fe13a71b02e85aa5b2113464572f49b9da97e26",
+        "collections": [],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "result_fallen_person_event",
+        "name": "摔倒或躺地持续1秒事件",
+        "source_ref": "branch:branch_fallen_person",
+        "result_kind": "events",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 30.0,
+      "max_frames": 60,
+      "max_side": 1280,
+      "tile_enabled": false,
+      "tile_width": 640,
+      "tile_height": 640,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": true,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "人员摔倒",
+    "description": "检测出现摔倒或躺在地面上的可见姿态并持续1秒的人员。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_a4e3f45896544d6db8512aedf920c19e",
+      "original_instruction": "检测出现摔倒或躺在地面上的可见姿态并持续1秒的人员。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.10",
+      "registry_hash": "04d81c6311994ab083c530b6aaafd5c45cac8720ab4b2f1a1f6dceb61c6af850",
+      "response_hash": "e4711bd252449dd1848ff9b2d1112ae2a2b4b8d3332ef8ec0c35df6e31ee713d",
+      "generated_document_hash": "c28a920dcc8cc97eed970a6edc5d28f6f43660704327ad789f5989b5d3cd1fc9",
+      "generated_at": "2026-10-28T16:21:28.339247+00:00"
+    },
+    "reference_example": {
+      "id": "P12_person_fall",
+      "name": "人员摔倒",
+      "source_sha256": "e5ccef750a9ad2e463211c71024158692b5d6bcaa1e9ddc07c809c92e5e2c75f",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P12_person_fall"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P12_person_fall",
+      "kind": "video",
+      "file": "media/P12_person_fall.mp4",
+      "sha256": "476131da2a9ef9855ec46df2ebfb2d2d20a3ea8ebb16ca0fa30919795e3cf822",
+      "name": "P12.png",
+      "image_metadata": {
+        "sha256": "ffd9c60971fd245af2e82fff0fe13a71b02e85aa5b2113464572f49b9da97e26",
+        "pixel_image_sha256": "9151938322ebcdb57b59bd97ecb9156fbd995c65cf25fd59477eb8fa54b7e2fa",
+        "width": 1280,
+        "height": 720
+      },
+      "video_metadata": {
+        "sha256": "476131da2a9ef9855ec46df2ebfb2d2d20a3ea8ebb16ca0fa30919795e3cf822",
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "frame_count": 193,
+        "duration": 8.041666666666666,
+        "bytes": 888200,
+        "preview_frame_index": 0
+      }
+    }
+  ],
+  "known_limits": [
+    "示例保留人工审核后的同一人员归属、统一跟踪及持续时间条件。",
+    "测试视频含派生素材，不代表真实摄像头全场景效果。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}

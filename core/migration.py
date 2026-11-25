@@ -127,6 +127,8 @@ def _upgrade_v1_nodes(spec: VisualSkillSpec) -> tuple[list[dict], dict[str, str]
 
 def migrate_v1_spec(spec: VisualSkillSpec) -> SkillPackage:
     """Explicitly wrap a V1 workflow; inferred semantics always require review."""
+    if spec.source_type == "manual":
+        raise ValueError("手工原子计划不能通过旧自然语言迁移器重建语义；请保留原始草稿与编译产物。")
     concept, source_span, phrases = _infer_target(spec)
     semantic_data = {
         "schema_version": "1.0",

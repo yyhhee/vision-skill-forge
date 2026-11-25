@@ -1,0 +1,306 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P04_highway_congestion",
+  "version": "2026.10.29.1",
+  "document_sha256": "72047f1e05a2b8da3d4e59a3cedc04c57f415af5a6d8fc2f155da29f83c4d3ea",
+  "document": {
+    "media_requirement": "video",
+    "branches": [
+      {
+        "key": "lane_congestion",
+        "name": "每条车道车辆拥堵事件",
+        "media_type": "video",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_vehicle",
+            "name": "车辆检测",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "vehicle"
+              ],
+              "business_label": "车辆"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "count_vehicles_per_lane",
+            "name": "每条车道车辆数量不少于4辆",
+            "operator": "ATOM",
+            "capability_id": "measure.count",
+            "parameters": {
+              "source": "condition:detect_vehicle",
+              "scope": "resource:lane_regions",
+              "group_by": "region",
+              "operator": ">=",
+              "threshold": 4
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "continuous",
+          "duration_seconds": 1.0,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "region",
+          "identity_source_ref": "resource:lane_regions"
+        },
+        "validity": null
+      }
+    ],
+    "resources": [
+      {
+        "key": "lane_regions",
+        "name": "车道区域",
+        "resource_type": "region",
+        "semantic_role": "车道",
+        "media_types": [
+          "video"
+        ],
+        "minimum_items": 1,
+        "paired_region_key": null
+      }
+    ],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P04_highway_congestion",
+        "display_name": "P04_positive.mp4",
+        "media_fingerprint": "44433a09fcd05983c22d4898a9dfde54e200460c99a791108abcfbc7fcd6c5d6",
+        "collections": [
+          {
+            "requirement_id": "lane_regions",
+            "items": [
+              {
+                "resource_id": "roi_P04_highway_congestion_1",
+                "resource_type": "region",
+                "display_name": "车道区域 1",
+                "semantic_role": "车道",
+                "geometry": {
+                  "coordinate_space": "normalized",
+                  "source_width": 960,
+                  "source_height": 720,
+                  "points": [
+                    [
+                      0.4,
+                      0.13
+                    ],
+                    [
+                      0.42,
+                      0.13
+                    ],
+                    [
+                      0.21,
+                      0.98
+                    ],
+                    [
+                      0.197,
+                      0.98
+                    ]
+                  ]
+                },
+                "paired_resource_id": null,
+                "legacy_metadata": {}
+              },
+              {
+                "resource_id": "roi_P04_highway_congestion_2",
+                "resource_type": "region",
+                "display_name": "车道区域 2",
+                "semantic_role": "车道",
+                "geometry": {
+                  "coordinate_space": "normalized",
+                  "source_width": 960,
+                  "source_height": 720,
+                  "points": [
+                    [
+                      0.42,
+                      0.13
+                    ],
+                    [
+                      0.445,
+                      0.13
+                    ],
+                    [
+                      0.47,
+                      0.98
+                    ],
+                    [
+                      0.21,
+                      0.98
+                    ]
+                  ]
+                },
+                "paired_resource_id": null,
+                "legacy_metadata": {}
+              },
+              {
+                "resource_id": "roi_P04_highway_congestion_3",
+                "resource_type": "region",
+                "display_name": "车道区域 3",
+                "semantic_role": "车道",
+                "geometry": {
+                  "coordinate_space": "normalized",
+                  "source_width": 960,
+                  "source_height": 720,
+                  "points": [
+                    [
+                      0.445,
+                      0.13
+                    ],
+                    [
+                      0.47,
+                      0.13
+                    ],
+                    [
+                      0.72,
+                      0.98
+                    ],
+                    [
+                      0.47,
+                      0.98
+                    ]
+                  ]
+                },
+                "paired_resource_id": null,
+                "legacy_metadata": {}
+              }
+            ],
+            "completed": true
+          }
+        ],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "lane_congestion_events",
+        "name": "车道拥堵事件",
+        "source_ref": "branch:lane_congestion",
+        "result_kind": "events",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      },
+      {
+        "key": "lane_vehicle_counts",
+        "name": "每条车道车辆数量",
+        "source_ref": "condition:count_vehicles_per_lane",
+        "result_kind": "count",
+        "unit": "辆",
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 2.0,
+      "max_frames": 2,
+      "max_side": 1280,
+      "tile_enabled": true,
+      "tile_width": 256,
+      "tile_height": 256,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": false,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "高速车辆拥堵",
+    "description": "按每条车道检测车辆数量不少于4辆且持续1秒的拥堵事件。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_a64ed350fac64213a49e484b77a1f915",
+      "original_instruction": "按每条车道检测车辆数量不少于4辆且持续1秒的拥堵事件。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.8",
+      "registry_hash": "aa438cb6f572a40745d3b74bc615269dddc38a7ce71a4d35e59c3a0deefb59c2",
+      "response_hash": "a77c99a0767d4ea53f37015ccefa113aaf14e2708e6a7aed7687943de8e2676c",
+      "generated_document_hash": "7e709583a84961398a3598db1cdf1574565b21cad101c553559a07b917f23b9d",
+      "generated_at": "2026-10-28T10:28:59.403454+00:00"
+    },
+    "reference_example": {
+      "id": "P04_highway_congestion",
+      "name": "高速车辆拥堵",
+      "source_sha256": "0920ec65ba1c8d129ffd7c5c5361e6d1c14c5553aca43eb36fac301678de7262",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P04_highway_congestion"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P04_highway_congestion",
+      "kind": "video",
+      "file": "media/P04_highway_congestion.mp4",
+      "sha256": "52ddca97e5754f44bd0cb78b60ebd5d05ee6eb491474e95c384f7b44665ef64b",
+      "name": "P04_positive.png",
+      "image_metadata": {
+        "sha256": "44433a09fcd05983c22d4898a9dfde54e200460c99a791108abcfbc7fcd6c5d6",
+        "pixel_image_sha256": "12add50ca711af7577cfae232ad3cd2f59914e89ba7ae78a373026b0c537f798",
+        "width": 960,
+        "height": 720
+      },
+      "video_metadata": {
+        "sha256": "52ddca97e5754f44bd0cb78b60ebd5d05ee6eb491474e95c384f7b44665ef64b",
+        "width": 960,
+        "height": 720,
+        "fps": 2.0,
+        "frame_count": 7,
+        "duration": 3.5,
+        "bytes": 82211,
+        "preview_frame_index": 0
+      }
+    }
+  ],
+  "known_limits": [
+    "Rex 在该密集车辆素材上曾返回重复框和截断响应，历史执行失败已保留。",
+    "测试视频含派生素材，不代表真实摄像头连续采集数据。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}

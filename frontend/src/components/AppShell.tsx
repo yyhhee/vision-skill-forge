@@ -32,6 +32,7 @@ export function AppShell({
   activeNavigation = "技能库",
   showRevision = true,
   className,
+  footerLabel = "前端演示 · 模拟数据 · 未连接后端",
 }: PropsWithChildren<{
   dirty: boolean;
   revision: number;
@@ -46,6 +47,7 @@ export function AppShell({
   activeNavigation?: string;
   showRevision?: boolean;
   className?: string;
+  footerLabel?: string;
 }>) {
   return (
     <div className={className ? `app-shell ${className}` : "app-shell"}>
@@ -105,6 +107,7 @@ export function AppShell({
           {navigation.map(({ label, icon: IconComponent }) => (
             <button
               key={label}
+              aria-label={label}
               className={`nav-item ${label === activeNavigation ? "active" : ""}`}
               onClick={() => onNavigate(label)}
             >
@@ -115,7 +118,7 @@ export function AppShell({
         </nav>
       </aside>
       {children}
-      <footer className="app-footer">前端演示 · 模拟数据 · 未连接后端</footer>
+      <footer className="app-footer">{footerLabel}</footer>
     </div>
   );
 }

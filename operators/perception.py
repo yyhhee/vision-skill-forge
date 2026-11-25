@@ -121,6 +121,8 @@ def rex_ground_raw(inputs, params, services, node_id):
         if isinstance(query_prompt, str) and query_prompt.strip()
         else {}
     )
+    if params.get("repetition_penalty", 1.05) != 1.05:
+        query_kwargs["repetition_penalty"] = params["repetition_penalty"]
     objects = []
     sequence = 0
     for frame in frames.items:

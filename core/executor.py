@@ -89,6 +89,7 @@ class ExecutionEngine:
                         str(exc),
                     )
                 )
+                self.services.state["failure_trace"] = trace
                 raise
             values[node.id] = output
             trace.append(

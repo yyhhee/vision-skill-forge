@@ -25,11 +25,21 @@ class VisualSkillSpec(StrictModel):
     version: Literal["0.1"]
     name: str = Field(pattern=r"^[A-Za-z][A-Za-z0-9_-]*$")
     display_name: str = Field(min_length=1)
-    original_instruction: str = Field(min_length=1)
+    source_type: Literal["natural_language", "manual"] = "natural_language"
+    original_instruction: str | None = Field(default=None, min_length=1)
     compile_status: Literal["compiled", "degraded"] = "compiled"
     input: SkillInput
     nodes: list[SkillNode] = Field(min_length=1)
     outputs: dict[str, str] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_source(self) -> VisualSkillSpec:
+        """Manual graphs have no invented instruction; legacy graphs still require it."""
+        if self.source_type == "natural_language" and not self.original_instruction:
+            raise ValueError("natural-language skill requires original_instruction")
+        if self.source_type == "manual" and self.original_instruction is not None:
+            raise ValueError("manual skill must not fabricate original_instruction")
+        return self
 
 
 MediaType = Literal["image", "video"]

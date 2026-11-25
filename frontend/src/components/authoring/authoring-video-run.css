@@ -1,0 +1,109 @@
+.authoring-video-run .video-validation-sampling {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 13px 0;
+  margin: 12px 0;
+  border-top: 1px solid #e8edf4;
+  border-bottom: 1px solid #e8edf4;
+}
+.authoring-video-run .video-validation-sampling div {
+  min-width: 0;
+}
+.authoring-video-run .video-validation-sampling dt {
+  font-size: 11px;
+  color: #7b8ba2;
+  margin-bottom: 4px;
+}
+.authoring-video-run .video-validation-sampling dd {
+  font-size: 14px;
+  color: #334963;
+  margin: 0;
+}
+.authoring-video-run .video-validation-annotation {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid #e8edf4;
+}
+.authoring-video-run .image-validation-results video {
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  background: #101828;
+  border-radius: 7px;
+  margin-bottom: 10px;
+}
+.authoring-video-run .image-validation-results article > details {
+  margin-top: 10px;
+}
+.authoring-video-run .image-validation-results pre {
+  overflow: auto;
+  max-height: 320px;
+  background: #f7f9fc;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 12px;
+}
+.authoring-video-run a {
+  color: #4f46e5;
+  font-size: 12px;
+}
+.authoring-video-run [hidden] {
+  display: none !important;
+}
+.video-validation-navigation,
+.video-validation-view-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.video-validation-navigation {
+  justify-content: space-between;
+  margin: 0 0 16px;
+}
+.video-validation-view-buttons .button[aria-pressed="true"] {
+  color: #5146ed;
+  background: #eeecff;
+  border-color: #c5bfff;
+}
+.authoring-video-run .video-run-picker {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  color: #52637c;
+  margin-bottom: 10px;
+}
+.authoring-video-run .video-run-picker select {
+  width: 100%;
+  min-width: 0;
+}
+.authoring-video-run p.video-result-note {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #62738c;
+}
+.video-recorded-outputs article {
+  padding: 14px 0;
+  border-top: 1px solid #e8edf4;
+}
+.video-other-outputs {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #e0e6ef;
+  border-radius: 8px;
+}
+.video-other-outputs > summary {
+  color: #455875;
+  cursor: pointer;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .video-validation-navigation {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .video-validation-view-buttons > .button {
+    flex: 1;
+  }
+}

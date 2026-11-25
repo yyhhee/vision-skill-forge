@@ -217,6 +217,11 @@ export function SkillLibrary({
               <p>管理和复用您的视觉技能，支持新建、导入和编辑。</p>
             </div>
             <div>
+              {!fixture && (
+                <Button onClick={() => navigate("/server-skills")}>
+                  真实技能工作台
+                </Button>
+              )}
               <Button
                 variant="primary"
                 icon={PlusIcon}

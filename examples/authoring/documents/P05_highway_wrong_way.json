@@ -1,0 +1,293 @@
+{
+  "format": "vision-skill-forge.saved-example.1",
+  "id": "P05_highway_wrong_way",
+  "version": "2026.10.29.1",
+  "document_sha256": "7fa75a2635289326e6fccb693c3f8d2a75e33b4ddeb33ea7436cda1bedf37b1f",
+  "document": {
+    "media_requirement": "video",
+    "branches": [
+      {
+        "key": "branch_opposite_traffic",
+        "name": "各车道内与车流方向相反的车辆",
+        "media_type": "video",
+        "logic": "AND",
+        "required_count": null,
+        "conditions": [
+          {
+            "key": "detect_vehicle",
+            "name": "检测车辆",
+            "operator": "ATOM",
+            "capability_id": "target.detect",
+            "parameters": {
+              "targets": [
+                "vehicle"
+              ],
+              "business_label": "车辆"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "track_vehicle",
+            "name": "建立车辆轨迹",
+            "operator": "ATOM",
+            "capability_id": "motion.track",
+            "parameters": {
+              "source": "condition:detect_vehicle"
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "support",
+            "time": null,
+            "validity": null
+          },
+          {
+            "key": "opposite_direction",
+            "name": "车辆运动方向与所在车道车流方向相反",
+            "operator": "ATOM",
+            "capability_id": "motion.direction",
+            "parameters": {
+              "source": "condition:track_vehicle",
+              "scope": "resource:lane_region",
+              "reference": "resource:lane_direction",
+              "relation": "opposite",
+              "angle": 120
+            },
+            "negated": false,
+            "children": [],
+            "required_count": null,
+            "role": "predicate",
+            "time": null,
+            "validity": null
+          }
+        ],
+        "time": {
+          "mode": "continuous",
+          "duration_seconds": 1.0,
+          "observation_window_seconds": null,
+          "required_ratio": 1.0,
+          "allowed_gap_seconds": 0.0,
+          "identity_scope": "track",
+          "identity_source_ref": "condition:track_vehicle"
+        },
+        "validity": null
+      }
+    ],
+    "resources": [
+      {
+        "key": "lane_region",
+        "name": "车道区域",
+        "resource_type": "region",
+        "semantic_role": "每条车道的检测区域",
+        "media_types": [
+          "video"
+        ],
+        "minimum_items": 1,
+        "paired_region_key": null
+      },
+      {
+        "key": "lane_direction",
+        "name": "车道车流方向",
+        "resource_type": "direction",
+        "semantic_role": "每条车道对应的车流参考方向",
+        "media_types": [
+          "video"
+        ],
+        "minimum_items": 1,
+        "paired_region_key": "lane_region"
+      }
+    ],
+    "scene_profiles": [
+      {
+        "scene_profile_id": "scene_P05_highway_wrong_way",
+        "display_name": "P05.mp4",
+        "media_fingerprint": "993d4e9cfa09a6ce5bb9ae7e7cf284421c5c7979abb3fb034e92f5657c24206e",
+        "collections": [
+          {
+            "requirement_id": "lane_region",
+            "items": [
+              {
+                "resource_id": "roi_P05_highway_wrong_way_1",
+                "resource_type": "region",
+                "display_name": "车道区域 1",
+                "semantic_role": "每条车道的检测区域",
+                "geometry": {
+                  "coordinate_space": "normalized",
+                  "source_width": 720,
+                  "source_height": 960,
+                  "points": [
+                    [
+                      0.09,
+                      0.19
+                    ],
+                    [
+                      0.32,
+                      0.24
+                    ],
+                    [
+                      0.99,
+                      0.56
+                    ],
+                    [
+                      0.99,
+                      0.98
+                    ],
+                    [
+                      0.8,
+                      0.98
+                    ]
+                  ]
+                },
+                "paired_resource_id": null,
+                "legacy_metadata": {}
+              }
+            ],
+            "completed": true
+          },
+          {
+            "requirement_id": "lane_direction",
+            "items": [
+              {
+                "resource_id": "arrow_P05_highway_wrong_way",
+                "resource_type": "direction",
+                "display_name": "车流方向",
+                "semantic_role": "每条车道对应的车流参考方向",
+                "geometry": {
+                  "coordinate_space": "normalized",
+                  "source_width": 720,
+                  "source_height": 960,
+                  "points": [
+                    [
+                      0.86,
+                      0.75
+                    ],
+                    [
+                      0.34,
+                      0.29
+                    ]
+                  ]
+                },
+                "paired_resource_id": "roi_P05_highway_wrong_way_1",
+                "legacy_metadata": {}
+              }
+            ],
+            "completed": true
+          }
+        ],
+        "source_image": null,
+        "source_video": null
+      }
+    ],
+    "patterns": [],
+    "final_decision": null,
+    "results": [
+      {
+        "key": "result_opposite_vehicles",
+        "name": "对向行驶车辆事件",
+        "source_ref": "branch:branch_opposite_traffic",
+        "result_kind": "events",
+        "unit": null,
+        "evidence_policy": "optional",
+        "save_policy": "always",
+        "show_in_overview": true
+      }
+    ],
+    "trigger_policy": {
+      "mode": "none",
+      "trigger_moment": "first_satisfied",
+      "repeat_policy": "first_only",
+      "cooldown_seconds": 0.0,
+      "cooldown_scope": "global",
+      "severity": "medium",
+      "outputs": [
+        "event_record"
+      ],
+      "notification_channels": [],
+      "evidence_capture": "key_frame",
+      "pre_roll_seconds": 0.0,
+      "post_roll_seconds": 0.0,
+      "maximum_clip_seconds": null,
+      "deduplication_scope": "event_instance",
+      "emit_recovery": false
+    },
+    "pending_decisions": [],
+    "schema_version": "authoring.1",
+    "execution_settings": {
+      "sample_fps": 1.0,
+      "max_video_seconds": 30.0,
+      "max_frames": 60,
+      "max_side": 1280,
+      "tile_enabled": false,
+      "tile_width": 640,
+      "tile_height": 640,
+      "overlap_x": 0.2,
+      "overlap_y": 0.2,
+      "include_full_frame": true,
+      "dedup_metric": "instance",
+      "dedup_threshold": 0.45,
+      "dedup_keep": "best_localization",
+      "prompt_override": null
+    },
+    "display_name": "高速车辆逆行",
+    "description": "按每条车道标注方向后检测与车流方向相反并持续1秒的车辆。",
+    "source_type": "natural_language",
+    "generation": {
+      "generation_id": "generation_6e92ed9d2a5648389ca51fc603fc4a4c",
+      "original_instruction": "按每条车道标注方向后检测与车流方向相反并持续1秒的车辆。",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "business-authoring.9",
+      "registry_hash": "aa438cb6f572a40745d3b74bc615269dddc38a7ce71a4d35e59c3a0deefb59c2",
+      "response_hash": "3ee6ca6e9bb14758b79a84b2d0da2c864bbb3a031349d2dc9d1d975713cf77a8",
+      "generated_document_hash": "a00b28abbb74e06bb5ed73f32b3090368a1e2ef5540f22dab6d8338081475750",
+      "generated_at": "2026-10-28T15:34:17.968521+00:00"
+    },
+    "reference_example": {
+      "id": "P05_highway_wrong_way",
+      "name": "高速车辆逆行",
+      "source_sha256": "48ba5ec5ddfd699b3ac9f51f6539d8e4f16e7e289f139d8aef9aafca6f03b2d6",
+      "creation_mode": "regenerate_from_description"
+    },
+    "active_scene_profile_id": "scene_P05_highway_wrong_way"
+  },
+  "bindings": [
+    {
+      "scene_profile_id": "scene_P05_highway_wrong_way",
+      "kind": "video",
+      "file": "media/P05_highway_wrong_way.mp4",
+      "sha256": "fa1bb85d94a9134f3aa1a698693ea3fb36df3ddef6c40d2a08806a7c0f06a72b",
+      "name": "P05.png",
+      "image_metadata": {
+        "sha256": "993d4e9cfa09a6ce5bb9ae7e7cf284421c5c7979abb3fb034e92f5657c24206e",
+        "pixel_image_sha256": "d188b71660165099888fde0882335a78215210d9b550ef4ca6cba685449a2715",
+        "width": 720,
+        "height": 960
+      },
+      "video_metadata": {
+        "sha256": "fa1bb85d94a9134f3aa1a698693ea3fb36df3ddef6c40d2a08806a7c0f06a72b",
+        "width": 720,
+        "height": 960,
+        "fps": 24.0,
+        "frame_count": 241,
+        "duration": 10.041666666666666,
+        "bytes": 1165348,
+        "preview_frame_index": 0
+      }
+    }
+  ],
+  "known_limits": [
+    "该正例未达到预期事件效果；合成运动素材不足以证明真实逆行效果。",
+    "固定区域和方向仅适用于当前视频视角，换源后需重新标注。"
+  ],
+  "effect_status": "requires_review",
+  "preparation": [
+    "从已生成且人工审核的新版业务草稿保存；保留原生成来源和审核后的规则。",
+    "移除测试存储的媒体ID，改为校验指纹的便携素材绑定。",
+    "将测试用显示名称改为业务案例名称；规则、场景坐标和检测设置不改。"
+  ],
+  "media_origin": "示例媒体包含生成图及派生视频，不作为真实摄像头真值或完整准确率证明。"
+}
