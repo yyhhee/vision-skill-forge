@@ -206,6 +206,33 @@ it("allows upload and annotation before compilation but never starts on mount or
   expect(prepare).not.toHaveBeenCalled();
 });
 
+it("retains the selected video after leaving for annotation and returning", async () => {
+  function Harness() {
+    const [visible, setVisible] = useState(true);
+    const [selection, setSelection] = useState<{ video: UploadedVideo; name: string } | null>(null);
+    return visible ? (
+      <AuthoringVideoRun
+        saved={saved()}
+        dirty={false}
+        compilation={null}
+        busy={false}
+        onBusy={vi.fn()}
+        initialSelection={selection}
+        onSelectionChange={setSelection}
+        onAnnotate={() => setVisible(false)}
+      />
+    ) : <button onClick={() => setVisible(true)}>返回视频验证</button>;
+  }
+  render(<Harness />);
+  upload();
+  await screen.findByText("test.mp4");
+  fireEvent.click(screen.getByRole("button", { name: "为此视频标注场景" }));
+  fireEvent.click(screen.getByRole("button", { name: "返回视频验证" }));
+  expect(await screen.findByText("test.mp4")).toBeInTheDocument();
+  expect(videoRuns.upload).toHaveBeenCalledTimes(1);
+  expect(videoRuns.start).not.toHaveBeenCalled();
+});
+
 it("requires explicit confirmation and starts exactly the chosen saved video revision", async () => {
   function Harness() {
     const [busy, setBusy] = useState(false);

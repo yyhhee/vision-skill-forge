@@ -97,8 +97,10 @@ export function AuthoringWorkspace({
   const [testImage, setTestImage] = useState<VerificationImageSelection | null>(
     null,
   );
+  const [testVideo, setTestVideo] = useState<{ video: UploadedVideo; name: string } | null>(null);
   const [bindingResource, setBindingResource] = useState<string | null>(null);
   useEffect(() => setTestImage(null), [saved?.skill_id]);
+  useEffect(() => setTestVideo(null), [saved?.skill_id]);
   const [resourceSelection, setResourceSelection] = useState("");
   const [generationPending, setGenerationPending] = useState(false);
   const [generationOpen, setGenerationOpen] = useState(true);
@@ -410,6 +412,7 @@ export function AuthoringWorkspace({
         media: image as UploadedImage,
         origin: "scene",
       });
+    else setTestVideo({ video, name: plainName });
     setTab("scene");
     setInspectorOpen(false);
     setNotice(
@@ -1204,6 +1207,8 @@ export function AuthoringWorkspace({
                         <AuthoringVideoRun
                           key={`${saved.skill_id}:video`}
                           saved={saved}
+                          initialSelection={testVideo}
+                          onSelectionChange={setTestVideo}
                           dirty={dirty}
                           busy={busy}
                           onBusy={setBusy}

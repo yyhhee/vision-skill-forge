@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
@@ -139,6 +139,16 @@ def create_app(data_root: Path | None = None, *, model_connection: ModelConnecti
             return result(await store.get(skill_id))
         except MissingDraft:
             raise HTTPException(404, "未找到服务端技能；不会替换为演示模板。") from None
+
+    @app.delete("/api/authoring/skills/{skill_id}")
+    async def delete_skill(skill_id: str, expected_revision: int = Query(ge=1)):
+        try:
+            await store.delete(skill_id, expected_revision)
+            return {"deleted": True}
+        except MissingDraft:
+            raise HTTPException(404, "技能已不存在，请刷新技能库。") from None
+        except RevisionConflict:
+            raise HTTPException(409, "技能已被修改，请刷新后重新确认删除。") from None
 
     @app.post("/api/authoring/skills/from-draft", response_model=SavedDraft, status_code=201)
     async def create_from_draft(payload: CreateFromDraft):

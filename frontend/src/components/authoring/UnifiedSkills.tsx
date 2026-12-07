@@ -18,6 +18,20 @@ export function UnifiedSkills({
   const [tab, setTab] = useState("skills");
   const [search, setSearch] = useState("");
   const [copying, setCopying] = useState<SavedAuthoring | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
+  const deleteSkill = async (row: SavedAuthoring) => {
+    if (!window.confirm(`确定删除技能“${row.document.display_name}”吗？\n删除后无法恢复，已有运行记录会保留。`)) return;
+    setDeleting(row.skill_id);
+    setError("");
+    try {
+      await authoringApi.delete(row);
+      setRows((current) => current.filter((item) => item.skill_id !== row.skill_id));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "删除失败，请刷新后重试。");
+    } finally {
+      setDeleting(null);
+    }
+  };
   useEffect(() => {
     const abort = new AbortController();
     setLoading(true);
@@ -178,6 +192,13 @@ export function UnifiedSkills({
                         打开编辑
                       </Button>
                       <Button onClick={() => setCopying(row)}>另存副本</Button>
+                      <Button
+                        variant="danger"
+                        disabled={deleting !== null}
+                        onClick={() => void deleteSkill(row)}
+                      >
+                        {deleting === row.skill_id ? "删除中…" : "删除"}
+                      </Button>
                     </div>
                   </article>
                 ))}

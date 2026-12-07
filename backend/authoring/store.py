@@ -40,6 +40,15 @@ class DraftStore:
                 if row is None:
                     raise MissingDraft
                 return self._row(row)
+            if operation == "delete":
+                connection.execute("BEGIN IMMEDIATE")
+                row = connection.execute("SELECT * FROM drafts WHERE id=?", (skill_id,)).fetchone()
+                if row is None:
+                    raise MissingDraft
+                if row["revision"] != expected:
+                    raise RevisionConflict
+                connection.execute("DELETE FROM drafts WHERE id=?", (skill_id,))
+                return self._row(row)
             assert document is not None
             text = json.dumps(document.model_dump(mode="json"), ensure_ascii=False, allow_nan=False)
             stamp = datetime.now(timezone.utc).isoformat()
@@ -77,6 +86,9 @@ class DraftStore:
 
     async def save(self, skill_id: str, document: AuthoringDraft, expected: int) -> dict:
         return await anyio.to_thread.run_sync(self._operation, "save", skill_id, document, expected)
+
+    async def delete(self, skill_id: str, expected: int) -> dict:
+        return await anyio.to_thread.run_sync(self._operation, "delete", skill_id, None, expected)
 
     def _copy_operation(self, source_id: str, expected: int, request_id: str, display_name: str | None) -> dict:
         """Freeze and copy one exact saved revision in the same transaction."""

@@ -63,6 +63,8 @@ export function AuthoringVideoRun({
   onPrepare,
   onResolveIssue,
   onAnnotate,
+  initialSelection,
+  onSelectionChange,
 }: {
   saved: SavedAuthoring;
   dirty: boolean;
@@ -72,10 +74,12 @@ export function AuthoringVideoRun({
   onPrepare?: () => void;
   onResolveIssue?: (target: string) => void;
   onAnnotate?: (video: UploadedVideo, name: string) => void;
+  initialSelection?: { video: UploadedVideo; name: string } | null;
+  onSelectionChange?: (selection: { video: UploadedVideo; name: string } | null) => void;
 }) {
   const [connection, setConnection] = useState<VisionConnection | null>(null);
-  const [media, setMedia] = useState<UploadedVideo | null>(null);
-  const [mediaName, setMediaName] = useState("");
+  const [media, setMedia] = useState<UploadedVideo | null>(initialSelection?.video ?? null);
+  const [mediaName, setMediaName] = useState(initialSelection?.name ?? "");
   const [usingScene, setUsingScene] = useState(false);
   const [consent, setConsent] = useState(false);
   const [rows, setRows] = useState<VideoRunSummary[]>([]);
@@ -130,8 +134,8 @@ export function AuthoringVideoRun({
     !active;
   useEffect(() => {
     mounted.current = true;
-    setMedia(null);
-    setMediaName("");
+    setMedia(initialSelection?.video ?? null);
+    setMediaName(initialSelection?.name ?? "");
     setUsingScene(false);
     setConsent(false);
     setRows([]);
@@ -243,12 +247,14 @@ export function AuthoringVideoRun({
     setError("");
     setConsent(false);
     setMedia(null);
+    onSelectionChange?.(null);
     requestId.current = null;
     try {
       const video = await videoRuns.upload(file, controller.signal);
       if (mounted.current && sequence === mediaSequence.current) {
         setMedia(video);
         setMediaName(file.name);
+        onSelectionChange?.({ video, name: file.name });
         setUsingScene(false);
       }
     } catch (failure) {
@@ -268,6 +274,7 @@ export function AuthoringVideoRun({
     markBusy(true);
     setError("");
     setMedia(null);
+    onSelectionChange?.(null);
     setConsent(false);
     requestId.current = null;
     try {
@@ -304,6 +311,7 @@ export function AuthoringVideoRun({
       if (mounted.current && sequence === mediaSequence.current) {
         setMedia(video);
         setMediaName(sourceScene?.display_name ?? "已保存场景原视频");
+        onSelectionChange?.({ video, name: sourceScene?.display_name ?? "已保存场景原视频" });
         setUsingScene(true);
       }
     } catch {

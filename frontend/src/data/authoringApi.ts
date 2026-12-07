@@ -285,6 +285,12 @@ export async function request<T>(
   return data as T;
 }
 export const authoringApi = {
+  delete: (saved: SavedAuthoring) =>
+    request<{ deleted: boolean }>(
+      `/skills/${encodeURIComponent(saved.skill_id)}?expected_revision=${saved.revision}`,
+      undefined,
+      "DELETE",
+    ),
   loadExample: (
     id: string,
     request_id: string,

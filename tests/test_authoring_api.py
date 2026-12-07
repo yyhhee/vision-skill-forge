@@ -82,6 +82,20 @@ def test_stale_and_concurrent_saves_do_not_overwrite(tmp_path):
     run(tmp_path, scenario)
 
 
+def test_delete_requires_current_revision_and_preserves_other_skills(tmp_path):
+    async def scenario(c):
+        first = (await c.post("/api/authoring/skills", json={"display_name": "待删除"})).json()
+        other = (await c.post("/api/authoring/skills", json={"display_name": "保留"})).json()
+        route = "/api/authoring/skills/" + first["skill_id"]
+        assert (await c.put(route, json={"expected_revision": 1, "document": configured()})).status_code == 200
+        assert (await c.delete(route, params={"expected_revision": 1})).status_code == 409
+        assert (await c.get(route)).status_code == 200
+        assert (await c.delete(route, params={"expected_revision": 2})).json() == {"deleted": True}
+        assert (await c.get(route)).status_code == 404
+        assert (await c.get("/api/authoring/skills/" + other["skill_id"])).status_code == 200
+    run(tmp_path, scenario)
+
+
 def test_nested_group_and_video_pattern_are_preserved_not_rebuilt(tmp_path):
     doc = configured()
     doc["media_requirement"] = "video"
